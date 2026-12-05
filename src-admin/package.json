@@ -4,7 +4,7 @@
     "private": true,
     "type": "module",
     "dependencies": {
-        "@iobroker/gui-components": "^10.4.6",
+        "@iobroker/gui-components": "^10.4.9",
         "@iobroker/json-config": "^10.1.21",
         "@mui/icons-material": "^9.5.0",
         "@mui/material": "^9.5.0",
