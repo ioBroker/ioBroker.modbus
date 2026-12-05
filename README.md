@@ -70,6 +70,16 @@ If a slave does not support the "write multiple registers" command, you can acti
 ### Use only multiple write registers
 If a slave only supports the "write multiple registers" command, you can activate so the registers will be written always with FC15/FC16 command.
 
+### Try the other function code if a write fails
+Only for a master. Some devices take only FC6 or only FC16, and that per register: e.g. one holding register can be
+written only with FC16 and another one only with FC6 (issue #811). A holding register without its own function code
+(column "FC", see below) whose write times out or is answered with `ILLEGAL FUNCTION` is sent once more with the
+other function code. If that works, the register is written with it until the adapter restarts, and the log names
+the function code to set in the column "FC" to skip the first attempt. If it fails too, nothing is learned.
+
+The first write of such a register takes longer, because it waits for the timeout. If only the answer to the first
+attempt got lost, the device gets the value twice: do not enable this option for registers that trigger an action.
+
 ### Round Real to
 How many digits after comma for float and doubles.
 
@@ -204,6 +214,11 @@ Write pulse
 
 ### CW
 Cyclically write
+
+### FC (Expert Mode, holding registers)
+Function code for writes of this register: "FC6" (write single register, one request per register) or "FC16" (write
+multiple registers). "Default" = as the settings say: FC16 with "Use only multiple write registers" and for registers
+longer than one word, FC6 otherwise. For devices that take only one of them for some registers (issue #811).
 
 ### SF
 Use value as a scaling factor.
@@ -365,6 +380,11 @@ There are some programs in folder `test` to test the TCP communication:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Function code for writes per holding register: column "FC" (expert mode) with "FC6" or "FC16", for devices that take only one of them for some registers (issue #811)
+* (@GermanBluefox) New option "Try the other function code if a write fails": a write that times out or is answered with ILLEGAL FUNCTION is sent once more with the other function code, which is then kept for the register until the restart (issue #811)
+* (@GermanBluefox) "Do not use multiple registers": a value longer than one register is written completely. Only its first register was written
+
 ### 9.5.2 (2026-12-05)
 * (@Schimi1983) Device ID 0 is kept: it was changed to 1 when the configuration was saved, and the instance setting allows 0 to 255 now (issue #326)
 * (@Schimi1983, @GermanBluefox) Updated `@iobroker/modbus` to 7.12.2: "Max address gap to combine" splits the read blocks also before a long register (e.g. a string). The gap was bridged, the block read registers that are not configured, and a device that does not have them rejected the whole block ("Illegal data address", issues #502, #581)

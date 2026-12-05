@@ -257,5 +257,10 @@
     "Connecting to the device...": "Łączenie z urządzeniem...",
     "Connected masters: %s": "Połączone urządzenia master: %s",
     "Waiting for masters": "Oczekiwanie na urządzenia master",
-    "Or drop a file on the editor": "Lub upuść plik na edytor"
+    "Or drop a file on the editor": "Lub upuść plik na edytor",
+    "FC": "FC",
+    "Function code for writes": "Kod funkcji do zapisu (Domyślnie: jak w ustawieniach)",
+    "Default": "Domyślnie",
+    "Try the other function code if a write fails": "Spróbuj innego kodu funkcji, jeśli zapis się nie powiedzie",
+    "writeFcFallback_help": "Jeśli zapis rejestru holding przekroczy limit czasu lub urządzenie odpowie ILLEGAL FUNCTION, zostanie wysłany jeszcze raz z innym kodem funkcji (FC6 lub FC16). Jeśli to zadziała, rejestr będzie zapisywany tym kodem do ponownego uruchomienia; w logu podano, jaki FC ustawić dla rejestru. Nie dla rejestrów, które wyzwalają akcję: mogą otrzymać wartość dwukrotnie."
 }

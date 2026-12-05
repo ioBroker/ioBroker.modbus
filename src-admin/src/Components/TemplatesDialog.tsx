@@ -128,6 +128,7 @@ const COLUMNS: Record<Modbus.RegisterType, string[]> = {
         'poll',
         'wp',
         'cw',
+        'wfc',
         'isScale',
         'sanitize',
         'sanitizeAction',

@@ -114,6 +114,14 @@ const schema: ConfigItemPanel = {
             xs: 12,
             md: 6,
         },
+        writeFcFallback: {
+            newLine: true,
+            type: 'checkbox',
+            hidden: 'data.slave === "1"',
+            label: 'Try the other function code if a write fails',
+            help: 'writeFcFallback_help',
+            xs: 12,
+        },
         maxBlock: {
             newLine: true,
             type: 'number',

@@ -257,5 +257,10 @@
     "Connecting to the device...": "Connessione al dispositivo...",
     "Connected masters: %s": "Master connessi: %s",
     "Waiting for masters": "In attesa di master",
-    "Or drop a file on the editor": "Oppure trascina un file sull'editor"
+    "Or drop a file on the editor": "Oppure trascina un file sull'editor",
+    "FC": "FC",
+    "Function code for writes": "Codice funzione per la scrittura (Predefinito: come nelle impostazioni)",
+    "Default": "Predefinito",
+    "Try the other function code if a write fails": "Provare l'altro codice funzione se una scrittura fallisce",
+    "writeFcFallback_help": "Se la scrittura di un holding register va in timeout o il dispositivo risponde ILLEGAL FUNCTION, viene inviata ancora una volta con l'altro codice funzione (FC6 o FC16). Se funziona, il registro viene scritto con esso fino al riavvio; il log indica quale FC impostare per il registro. Non per registri che avviano un'azione: potrebbero ricevere il valore due volte."
 }

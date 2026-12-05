@@ -257,5 +257,10 @@
     "Connecting to the device...": "Conectando ao dispositivo...",
     "Connected masters: %s": "Mestres conectados: %s",
     "Waiting for masters": "Aguardando mestres",
-    "Or drop a file on the editor": "Ou arraste um arquivo para o editor"
+    "Or drop a file on the editor": "Ou arraste um arquivo para o editor",
+    "FC": "FC",
+    "Function code for writes": "Código de função para escrita (Padrão: como nas configurações)",
+    "Default": "Padrão",
+    "Try the other function code if a write fails": "Tentar o outro código de função se uma escrita falhar",
+    "writeFcFallback_help": "Se a escrita de um holding register exceder o tempo limite ou o dispositivo responder ILLEGAL FUNCTION, ela é enviada mais uma vez com o outro código de função (FC6 ou FC16). Se funcionar, o registrador é escrito com ele até a reinicialização; o log indica qual FC definir para o registrador. Não para registradores que disparam uma ação: eles podem receber o valor duas vezes."
 }
