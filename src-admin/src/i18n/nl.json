@@ -257,5 +257,10 @@
     "Connecting to the device...": "Verbinden met het apparaat...",
     "Connected masters: %s": "Verbonden masters: %s",
     "Waiting for masters": "Wachten op masters",
-    "Or drop a file on the editor": "Of sleep een bestand naar de editor"
+    "Or drop a file on the editor": "Of sleep een bestand naar de editor",
+    "FC": "FC",
+    "Function code for writes": "Functiecode voor schrijven (Standaard: zoals in de instellingen)",
+    "Default": "Standaard",
+    "Try the other function code if a write fails": "Andere functiecode proberen als schrijven mislukt",
+    "writeFcFallback_help": "Als het schrijven van een holding register een time-out krijgt of het apparaat antwoordt met ILLEGAL FUNCTION, wordt het nog een keer verzonden met de andere functiecode (FC6 of FC16). Als dat werkt, wordt het register daarmee geschreven tot de herstart; het logboek vermeldt welke FC voor het register ingesteld kan worden. Niet voor registers die een actie starten: die kunnen de waarde twee keer krijgen."
 }

@@ -257,5 +257,10 @@
     "Connecting to the device...": "正在连接到设备...",
     "Connected masters: %s": "已连接的主站：%s",
     "Waiting for masters": "正在等待主站",
-    "Or drop a file on the editor": "或将文件拖放到编辑器中"
+    "Or drop a file on the editor": "或将文件拖放到编辑器中",
+    "FC": "FC",
+    "Function code for writes": "写入功能码（默认：按设置）",
+    "Default": "默认",
+    "Try the other function code if a write fails": "写入失败时尝试另一个功能码",
+    "writeFcFallback_help": "如果写入保持寄存器超时或设备回复 ILLEGAL FUNCTION，将使用另一个功能码（FC6 或 FC16）再发送一次。如果成功，该寄存器在重启前都使用该功能码写入；日志会说明应为该寄存器设置哪个 FC。不适用于会触发动作的寄存器：它们可能会收到两次该值。"
 }

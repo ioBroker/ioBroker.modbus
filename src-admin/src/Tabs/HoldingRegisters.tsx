@@ -1,3 +1,5 @@
+import { I18n } from '@iobroker/gui-components';
+
 import BaseRegisters from './BaseRegisters';
 import { parseAddress } from '../Components/Utils';
 
@@ -30,6 +32,20 @@ export default class HoldingRegisters extends BaseRegisters {
             { name: 'poll', title: 'Poll', type: 'checkbox', tooltip: 'Enable polling of data point' },
             { name: 'wp', title: 'WP', type: 'checkbox', tooltip: 'Write pulses (true → false edge)', expert: true },
             { name: 'cw', title: 'CW', type: 'checkbox', tooltip: 'Cyclic write' },
+            {
+                name: 'wfc',
+                title: 'FC',
+                type: 'select',
+                // empty = as the instance settings say (issue #811)
+                options: [
+                    { value: '', title: I18n.t('Default') },
+                    { value: '6', title: 'FC6' },
+                    { value: '16', title: 'FC16' },
+                ],
+                width: 30,
+                expert: true,
+                tooltip: 'Function code for writes',
+            },
             {
                 name: 'isScale',
                 title: 'SF',
@@ -103,6 +119,7 @@ export default class HoldingRegisters extends BaseRegisters {
             poll: false,
             wp: false,
             cw: false,
+            wfc: '',
             isScale: false,
             // Extended sanitization fields
             sanitize: false,
@@ -136,6 +153,7 @@ export default class HoldingRegisters extends BaseRegisters {
             newItem.poll = lastItem.poll;
             newItem.wp = lastItem.wp;
             newItem.cw = lastItem.cw;
+            newItem.wfc = lastItem.wfc || '';
             newItem.isScale = lastItem.isScale;
             newItem.sanitize = lastItem.sanitize || false;
             newItem.sanitizeAction = lastItem.sanitizeAction || 'keepLastValid';

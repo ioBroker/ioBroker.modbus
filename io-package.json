@@ -246,6 +246,7 @@
       "doNotRoundAddressToWord": false,
       "doNotUseWriteMultipleRegisters": false,
       "onlyUseWriteMultipleRegisters": false,
+      "writeFcFallback": false,
       "writeInterval": 0,
       "readInterval": 0,
       "disableLogging": false,

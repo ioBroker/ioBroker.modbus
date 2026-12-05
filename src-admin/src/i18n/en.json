@@ -257,5 +257,10 @@
     "Connecting to the device...": "Connecting to the device...",
     "Connected masters: %s": "Connected masters: %s",
     "Waiting for masters": "Waiting for masters",
-    "Or drop a file on the editor": "Or drop a file on the editor"
+    "Or drop a file on the editor": "Or drop a file on the editor",
+    "FC": "FC",
+    "Function code for writes": "Function code for writes (Default: as in the settings)",
+    "Default": "Default",
+    "Try the other function code if a write fails": "Try the other function code if a write fails",
+    "writeFcFallback_help": "If a write of a holding register times out or the device answers ILLEGAL FUNCTION, it is sent once more with the other function code (FC6 or FC16). If that works, the register is written with it until the restart; the log says which FC to set for the register. Not for registers that trigger an action: they may get the value twice."
 }
