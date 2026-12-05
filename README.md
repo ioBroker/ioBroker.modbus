@@ -11,21 +11,54 @@
 
 **This adapter uses Sentry libraries to automatically report exceptions and code errors to the developers.** For more details and for information on how to disable the error reporting, see [Sentry-Plugin Documentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry)! Sentry reporting is used starting with js-controller 3.0.
 
-Implementation of ModBus Slave and Master for ioBroker. The following types are supported:
-- Modbus RTU over serial (master)
-- Modbus RTU over TCP (master)
+Connects ioBroker with devices that speak Modbus, e.g. inverters, wallboxes, heat pumps, energy meters and
+ventilation units. The adapter reads the values of the device into ioBroker states and writes changed states back
+to the device. The following types are supported:
 - Modbus TCP (slave, master)
+- Modbus RTU over serial (slave, master)
+- Modbus RTU over TCP (master)
 - Modbus TCP with SSL/TLS (master)
+- Modbus UDP (master)
+
+## Quick start
+In most cases the adapter is the **master** and asks the device for its values.
+1. Find the Modbus settings of your device: IP address and port (usually `502`), or for a serial connection the
+   serial settings, and the **device ID** (also called unit ID or slave ID, usually `1`). Enable Modbus TCP on the
+   device, if it is switched off there.
+2. Add an instance of the adapter. On the tab "Connection" select the type (e.g. "TCP"), the mode "Master", the
+   address and port of the device and the device ID.
+3. Add the registers that you want to read:
+   - "Load from template library" in the register tabs offers ready-made register lists of many devices.
+     "Detect device" in the library tries to find the right one automatically.
+   - Without a template, take the register list (Modbus table) from the manual of the device and enter the
+     registers in the tabs "Input registers" or "Holding registers" (or "Coils" / "Discrete inputs" for on/off values).
+4. Save. The states appear under `modbus.<instance>`, and `info.connection` is `true` when the device answers.
+5. If something does not work, see [Common problems](#common-problems).
+
+Only registers of the type "holding register" or "coil" can be written. Write a state with `ack = false`
+(e.g. in the object view or in a script), and the adapter sends the value to the device.
+
+## Common problems
+- **No connection / timeouts:** check address, port and that Modbus TCP is enabled on the device. Many devices
+  accept only one Modbus connection at a time: close other programs that are connected to it.
+- **Wrong device ID:** a gateway (e.g. an RS485-to-TCP converter) forwards the requests to the device with the device
+  ID set in the adapter. If the device does not answer, check the ID in the settings of the device.
+- **"Illegal data address" (exception 2):** the device does not have one of the requested registers. The adapter
+  reads neighbouring registers in one request, also the addresses in between: set
+  "Max address gap to combine" to `0`. If that does not help, check the addresses (offset by one? see
+  [Use aliases as address](#use-aliases-as-address)) or set "Max read request length" lower.
+- **"Illegal function" (exception 1) when writing:** the device does not take the function code that was used for
+  this register. Set the column "FC" of the register (expert mode) or enable
+  [Try the other function code if a write fails](#try-the-other-function-code-if-a-write-fails).
+- **Strange values (very large, negative or random):** the data type or byte order does not fit, see
+  [Data types](#data-types). Values that are too large by 10, 100 or 1000: set the factor, e.g. `0.1`.
+- **Values are not updated:** "Poll" must be enabled for holding registers that should be read.
 
 ## SSL/TLS Support
-For secure connections to devices that require SSL/TLS encryption (such as the Kostal KSEM Smart Energy Meter on port 802), you can select "TCP with SSL/TLS" as the connection type. This provides the following configuration options:
-
-- **SSL Certificate file path**: Path to your SSL certificate file in PEM format
-- **SSL Private key file path**: Path to your SSL private key file in PEM format  
-- **SSL CA Certificate file path**: Path to CA certificate file in PEM format (optional)
-- **Reject unauthorized certificates**: Uncheck to allow self-signed certificates
-
-Note: Certificate files must be accessible by the ioBroker process and in PEM format.
+For secure connections to devices that require SSL/TLS encryption (such as the Kostal KSEM Smart Energy Meter on
+port 802), select "TCP with SSL/TLS" as the connection type. If the device asks for a client certificate, select it
+in the connection settings. The certificates are managed in the ioBroker system settings (tab "Certificates").
+A self-signed certificate of the device is accepted.
 
 ## Settings
 ### Partner IP Address
@@ -35,7 +68,21 @@ IP address of modbus partner.
 TCP Port of modbus partner if configured as master (client) or own port if configured as slave(server).
 
 ### Device ID
-Modbus Device ID. Important if TCP/Modbus bridge is used.
+Modbus Device ID (also called unit ID or slave ID). Important if a TCP/Modbus bridge is used. 0 to 255.
+
+### Multiple device IDs
+Only for a master. For a gateway or an RS485 bus with several devices: each register line gets its own "Slave ID".
+Under "Per-device timeouts" a device that answers slowly can get its own read timeout. A device ID appears there
+after it is used in the register tables; an empty field uses the global "Read timeout".
+
+### Serve polled data as TCP slave
+Only for a master. The polled values are offered additionally as a Modbus TCP slave on "Proxy bind address" and
+"Proxy port", e.g. for a second system that needs the same values but the device allows only one connection.
+A write of another master to this slave is sent to the device. The connection of the other masters is shown in
+`info.connectionSlave`.
+
+### Bind address
+Only for a slave: the IP address of the ioBroker host on which the slave listens. `0.0.0.0` = all addresses.
 
 ### Type
 Slave (Server) or Master (Client).
@@ -65,7 +112,8 @@ Like addresses from 3 to 20 will be aligned to 0 up 32.
 If this option is active, the addresses will not be aligned.
 
 ### Do not use multiple registers
-If a slave does not support the "write multiple registers" command, you can activate it to get warnings when the multiple registers will be written.
+If a slave does not support the "write multiple registers" command (FC16), activate this option: a value longer than
+one register is written register by register with FC6.
 
 ### Use only multiple write registers
 If a slave only supports the "write multiple registers" command, you can activate so the registers will be written always with FC15/FC16 command.
@@ -79,6 +127,11 @@ the function code to set in the column "FC" to skip the first attempt. If it fai
 
 The first write of such a register takes longer, because it waits for the timeout. If only the answer to the first
 attempt got lost, the device gets the value twice: do not enable this option for registers that trigger an action.
+
+### Max address gap to combine
+Only for a master. To need fewer requests, registers with small gaps between their addresses are read in one
+request, and the addresses in between are read too. Some devices reject such a request ("Illegal data address"),
+because they do not have the registers in the gap: set the gap to `0` then. Default 10.
 
 ### Round Real to
 How many digits after comma for float and doubles.
@@ -104,6 +157,8 @@ Maximal length of command READ_MULTIPLE_REGISTERS as the number of registers to 
 Some systems require first "write request" to deliver the data on "read request".
 You can force this mode by setting of the "Max read request length" to 1.
 
+"Max read request length (booleans)" is the same for coils and discrete inputs, as the number of bits.
+
 **Notice:**
 Some USB Modbus solutions (e.g. based on `socat`) can have trouble to work with `serialport` npm module.
 
@@ -125,6 +180,14 @@ the warning comes only after the last attempt. A Modbus exception or an invalid 
 With "Keep the connection on a timeout" a retry is sent on the open connection, otherwise the connection is
 re-established first. The polling cycle waits during the retries, so keep the number low if several devices share
 one RS485 bus. The retry interval is the delay before each retry in milliseconds (default 100).
+
+### Keep the connection on a timeout
+Only for a master over TCP, UDP or TCP with SSL. For gateways with several devices behind them: if one device does
+not answer, only its request fails and the connection stays open for the other devices. The connection is still
+re-established, when no device answers anymore.
+
+### Disable connection error logging
+Connection errors are not written to the log, e.g. for a device that is switched off at night.
 
 ### Update unchanged states
 Normally, if the value has not changed, it will not be written into ioBroker.
@@ -159,6 +222,19 @@ Do not add address in the generated ioBroker iD. `10_Input10` vs `_Input10`.
 
 ### Preserve dots in ID
 With this flag the Name will be `Inputs.Input10`. Without => `Inputs_Input10`.
+
+### Pad address in ID with zeros
+The address in the ID gets leading zeros to 5 digits, so the states are sorted by address: `00011_Input` instead of
+`11_Input`. Changing this option changes the IDs: the old states are deleted, so check scripts, aliases and history
+settings that use them.
+
+### Remove leading "_" in ID if address is not included
+With "Do not include addresses in ID": `Input10` instead of `_Input10`.
+
+### Read notification
+Only for a slave. When an external master reads a register, a counter under `readNotify.<register id>` counts up
+(selectable per register type). With "Counter expire time" the counter state expires after this time without reads
+(0 = never), e.g. to notice that the master stopped reading.
 
 ## Parameters for a single address line in config
 ### Address
@@ -199,6 +275,9 @@ Using the "sf" array (see above example), you can access other read modbus value
 If the formula cannot be evaluated during runtime, then the Adapter writes a warning message to the log.
 
 Another use case for formulas could also be to prevent implausible data with a formula like `x > 2000000 ? null : x`
+
+A single bit of a register (e.g. a status word) can be read with a formula too: `(x >> 3) & 1` gives bit 3 as `0` or
+`1`. Add the register once per bit, each line with its own name and formula.
 
 ### Role
 ioBroker role to assign.
@@ -381,6 +460,7 @@ There are some programs in folder `test` to test the TCP communication:
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (@Schimi1983) README: quick start, common problems, the settings that were missing (e.g. multiple device IDs, max address gap, serving the data as TCP slave) and how to read single bits. The SSL section describes the certificate selection of the settings
 * (@GermanBluefox) Function code for writes per holding register: column "FC" (expert mode) with "FC6" or "FC16", for devices that take only one of them for some registers (issue #811)
 * (@GermanBluefox) New option "Try the other function code if a write fails": a write that times out or is answered with ILLEGAL FUNCTION is sent once more with the other function code, which is then kept for the register until the restart (issue #811)
 * (@GermanBluefox) "Do not use multiple registers": a value longer than one register is written completely. Only its first register was written
