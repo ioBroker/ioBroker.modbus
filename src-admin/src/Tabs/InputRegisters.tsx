@@ -1,6 +1,5 @@
 import types from '../data/types.json';
-import roles from '../data/roles.json';
-import { parseAddress } from '../Components/Utils';
+import { getRoleOptions, parseAddress } from '../Components/Utils';
 
 import BaseRegisters from './BaseRegisters';
 import type { RegisterField } from '../types';
@@ -22,7 +21,7 @@ export default class InputRegisters extends BaseRegisters {
             { name: 'factor', title: 'Factor', type: 'text', width: 20, expert: true },
             { name: 'offset', title: 'Offset', type: 'text', width: 20, expert: true },
             { name: 'formula', title: 'Formula', type: 'text', formulaDisabled: true, expert: true },
-            { name: 'role', title: 'Role', type: 'select', options: roles, sorted: true },
+            { name: 'role', title: 'Role', type: 'select', options: getRoleOptions('number'), sorted: true },
             { name: 'room', title: 'Room', type: 'rooms' },
             { name: 'cw', title: 'CW', type: 'checkbox', tooltip: 'Cyclic write' },
             {
@@ -133,7 +132,7 @@ export default class InputRegisters extends BaseRegisters {
             newItem.minValidValue = lastItem.minValidValue;
             newItem.maxValidValue = lastItem.maxValidValue;
         } else {
-            newItem.role = 'level';
+            newItem.role = 'value';
             newItem.factor = 1;
             newItem.offset = 0;
             newItem._address = this.props.native.params.showAliases ? 30001 : 0;

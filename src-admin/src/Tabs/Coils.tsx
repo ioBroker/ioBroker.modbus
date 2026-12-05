@@ -1,7 +1,4 @@
-import roles from '../data/roles.json';
-import { parseAddress } from '../Components/Utils';
-
-const rolesTyped: { value: string; title: string }[] = roles;
+import { getRoleOptions, parseAddress } from '../Components/Utils';
 
 import BaseRegisters from './BaseRegisters';
 import type { RegisterField } from '../types';
@@ -18,7 +15,7 @@ export default class Coils extends BaseRegisters {
             { name: 'name', title: 'Name', type: 'text', sorted: true },
             { name: 'description', title: 'Description', type: 'text', sorted: true },
             { name: 'formula', title: 'Formula', type: 'text', expert: true, formulaDisabled: true },
-            { name: 'role', title: 'Role', type: 'select', options: rolesTyped, sorted: true },
+            { name: 'role', title: 'Role', type: 'select', options: getRoleOptions('boolean'), sorted: true },
             { name: 'room', title: 'Room', type: 'rooms' },
             { name: 'poll', title: 'Poll', type: 'checkbox' },
             { name: 'wp', title: 'WP', type: 'checkbox', expert: true },
@@ -70,7 +67,7 @@ export default class Coils extends BaseRegisters {
             newItem.cw = lastItem.cw;
             newItem.isScale = lastItem.isScale;
         } else {
-            newItem.role = 'level';
+            newItem.role = 'switch';
             newItem._address = this.props.native.params.showAliases ? 1 : 0;
         }
         newItem.address = this.addressToCanonical(newItem._address);

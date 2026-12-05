@@ -1,4 +1,5 @@
 import type { Modbus } from '@iobroker/modbus';
+import roles from '../data/roles.json';
 
 const _rmap: { [bit: number]: number } = {
     0: 15,
@@ -76,4 +77,17 @@ export function parseAddress(addressStr: string | number): number {
     }
 
     return parseInt(addressStr as string, 10) || 0;
+}
+
+/**
+ * Roles offered in a register table: the official state roles that fit the type of the states.
+ * Coils and discrete inputs become boolean states, registers become numbers or texts.
+ * A role that is already set but not in this list is still shown by the table.
+ *
+ * @param kind type of the states of the table
+ */
+export function getRoleOptions(kind: 'boolean' | 'number'): { value: string; title: string }[] {
+    return roles
+        .filter(role => role.kind === 'any' || role.kind === kind || (kind === 'number' && role.kind === 'string'))
+        .map(role => ({ value: role.value, title: role.title }));
 }
