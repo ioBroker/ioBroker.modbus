@@ -384,6 +384,8 @@ There are some programs in folder `test` to test the TCP communication:
 * (@GermanBluefox) Function code for writes per holding register: column "FC" (expert mode) with "FC6" or "FC16", for devices that take only one of them for some registers (issue #811)
 * (@GermanBluefox) New option "Try the other function code if a write fails": a write that times out or is answered with ILLEGAL FUNCTION is sent once more with the other function code, which is then kept for the register until the restart (issue #811)
 * (@GermanBluefox) "Do not use multiple registers": a value longer than one register is written completely. Only its first register was written
+* (@Schimi1983) "Write interval" is kept between all writes. A write that came after the others were done was sent at once, and one that came while another write was on the way was sent at the same time
+* (@GermanBluefox) Updated `@iobroker/modbus` to 7.13.0
 
 ### 9.5.2 (2026-12-05)
 * (@Schimi1983) Device ID 0 is kept: it was changed to 1 when the configuration was saved, and the instance setting allows 0 to 255 now (issue #326)
