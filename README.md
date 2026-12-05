@@ -380,7 +380,7 @@ There are some programs in folder `test` to test the TCP communication:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 9.6.0 (2026-12-05)
 * (@GermanBluefox) Function code for writes per holding register: column "FC" (expert mode) with "FC6" or "FC16", for devices that take only one of them for some registers (issue #811)
 * (@GermanBluefox) New option "Try the other function code if a write fails": a write that times out or is answered with ILLEGAL FUNCTION is sent once more with the other function code, which is then kept for the register until the restart (issue #811)
 * (@GermanBluefox) "Do not use multiple registers": a value longer than one register is written completely. Only its first register was written
@@ -404,9 +404,6 @@ There are some programs in folder `test` to test the TCP communication:
 * (@GermanBluefox) Template library: a template with only one register file shows it checked and disabled
 * (@GermanBluefox) Updated `@iobroker/modbus` to 7.11.0
 * (@GermanBluefox) Device detection: each read waits at most 2 seconds, and a device that does not answer a read no longer closes the connection
-
-### 9.3.2 (2026-11-13)
-* (@ipod86) Added the electrical measurement roles from the state roles list (`value.voltage`, `value.current`, `value.frequency`, `value.power.*`, `value.energy.*`) to the role select box
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
