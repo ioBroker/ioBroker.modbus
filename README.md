@@ -365,6 +365,9 @@ There are some programs in folder `test` to test the TCP communication:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@Schimi1983) Device ID 0 is kept: it was changed to 1 when the configuration was saved, and the instance setting allows 0 to 255 now (issue #326)
+
 ### 9.5.1 (2026-11-28)
 * (@Schimi1983, @GermanBluefox) Updated `@iobroker/modbus` to 7.12.1: a coil or holding register that is not polled keeps the written value after a write. The state was acknowledged with `null`, and a cyclic write of such a register stopped after the first write
 
