@@ -188,6 +188,8 @@ const TYPE_LENGTH: Record<string, number> = {
     int64lestr: 4,
     doublebe: 4,
     doublele: 4,
+    doublesw: 4,
+    doublesb: 4,
 };
 
 function getBaseUrl(): string {

@@ -235,6 +235,8 @@ export default class HoldingRegisters extends BaseRegisters {
                     'int64lestr',
                     'doublebe',
                     'doublele',
+                    'doublesw',
+                    'doublesb',
                 ].includes(value as Modbus.RegisterEntryType)
             ) {
                 data[index].len = 4;

@@ -32,6 +32,8 @@
     { "value": "floatsb", "title": "Float (Big Endian Byte Swap)" },
     { "value": "doublebe", "title": "Double (Big Endian)" },
     { "value": "doublele", "title": "Double (Little Endian)" },
+    { "value": "doublesw", "title": "Double (Big Endian Word Swap)" },
+    { "value": "doublesb", "title": "Double (Big Endian Byte Swap)" },
     { "value": "string", "title": "String (Zero-end)" },
     { "value": "stringle", "title": "String (Little Endian, Zero-end)" },
     { "value": "string16", "title": "String 16 bit (Zero-end)" },

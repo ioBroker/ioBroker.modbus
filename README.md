@@ -324,11 +324,11 @@ Optional minimum and maximum value thresholds for range validation. Values outsi
 - `uint32be`  - `Unsigned 32 bit (Big Endian): AABBCCDD => AABBCCDD`
 - `uint32le`  - `Unsigned 32 bit (Little Endian): AABBCCDD => DDCCBBAA`
 - `uint32sw`  - `Unsigned 32 bit (Big Endian Word Swap): AABBCCDD => CCDDAABB`
-- `uint32sb`  - `Unsigned 32 bit (Big Endian Byte Swap): AABBCCDD => DDCCBBAA`
+- `uint32sb`  - `Unsigned 32 bit (Big Endian Byte Swap): AABBCCDD => BBAADDCC`
 - `int32be`   - `Signed 32 bit (Big Endian): AABBCCDD => AABBCCDD`
-- `int32le`   - `Signed 32 bit (Little Endian): ABBCCDD => DDCCBBAA`
+- `int32le`   - `Signed 32 bit (Little Endian): AABBCCDD => DDCCBBAA`
 - `int32sw`   - `Signed 32 bit (Big Endian Word Swap): AABBCCDD => CCDDAABB`
-- `int32sb`   - `Signed 32 bit (Big Endian Byte Swap): AABBCCDD => DDCCBBAA`
+- `int32sb`   - `Signed 32 bit (Big Endian Byte Swap): AABBCCDD => BBAADDCC`
 - `uint64be`  - `Unsigned 64 bit (Big Endian): AABBCCDDEEFFGGHH => AABBCCDDEEFFGGHH`
 - `uint64le`  - `Unsigned 64 bit (Little Endian): AABBCCDDEEFFGGHH => HHGGFFEEDDCCBBAA`
 - `uint8be`   - `Unsigned 8 bit (Big Endian): AABB => BB`
@@ -338,9 +338,11 @@ Optional minimum and maximum value thresholds for range validation. Values outsi
 - `floatbe`   - `Float (Big Endian): AABBCCDD => AABBCCDD`
 - `floatle`   - `Float (Little Endian): AABBCCDD => DDCCBBAA`
 - `floatsw`   - `Float (Big Endian Word Swap): AABBCCDD => CCDDAABB`
-- `floatsb`   - `Float (Big Endian Byte Swap): AABBCCDD => DDCCBBAA`
+- `floatsb`   - `Float (Big Endian Byte Swap): AABBCCDD => BBAADDCC`
 - `doublebe`  - `Double (Big Endian): AABBCCDDEEFFGGHH => AABBCCDDEEFFGGHH`
 - `doublele`  - `Double (Little Endian): AABBCCDDEEFFGGHH => HHGGFFEEDDCCBBAA`
+- `doublesw`  - `Double (Big Endian Word Swap): AABBCCDDEEFFGGHH => GGHHEEFFCCDDAABB`
+- `doublesb`  - `Double (Big Endian Byte Swap): AABBCCDDEEFFGGHH => BBAADDCCFFEEHHGG`
 - `string`    - `String 8 bit (Zero-end): ABCDEF\0 => ABCDEF\0`
 - `stringle`  - `String 8 bit (Little Endian, Zero-end): ABCDEF\0 => BADCFE\0`
 - `string16`  - `String 16 bit (Zero-end): \0A\0B\0C\0D\0E\0F\0\0 => ABCDEF\0`
@@ -463,7 +465,9 @@ There are some programs in folder `test` to test the TCP communication:
 * (@Schimi1983) README: quick start, common problems, the settings that were missing (e.g. multiple device IDs, max address gap, serving the data as TCP slave) and how to read single bits. The SSL section describes the certificate selection of the settings
 * (@Schimi1983) A formula of a register is prepared once and not again on every poll, which takes less time per poll. A formula with an error is reported once in the log and not on every poll
 * (@Schimi1983) The states of the adapter itself get official roles: `info.pollTime`, `info.adapterStarts` and the read counters under `readNotify` get the role `value`. `info.adapterStarts` is read-only
-* (@GermanBluefox) Updated `@iobroker/modbus` to 7.13.1
+* (@GermanBluefox) New data types "Double (Big Endian Word Swap)" (`doublesw`, the four registers in reverse order) and "Double (Big Endian Byte Swap)" (`doublesb`, the bytes of each register swapped) (issue #351)
+* (@GermanBluefox) Data types in the README: the byte swap types (`uint32sb`, `int32sb`, `floatsb`) swap the bytes inside each register (`BBAADDCC`)
+* (@GermanBluefox) Updated `@iobroker/modbus` to 7.14.0
 
 ### 9.6.0 (2026-12-05)
 * (@GermanBluefox) Function code for writes per holding register: column "FC" (expert mode) with "FC6" or "FC16", for devices that take only one of them for some registers (issue #811)
