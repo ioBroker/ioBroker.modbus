@@ -81,13 +81,21 @@ export function parseAddress(addressStr: string | number): number {
 
 /**
  * Roles offered in a register table: the official state roles that fit the type of the states.
- * Coils and discrete inputs become boolean states, registers become numbers or texts.
+ * Coils and discrete inputs become boolean states and get the boolean roles only.
+ * Registers become numbers or texts; the boolean roles follow at the end, as a single bit of a register
+ * (read with a formula) is an on/off value too.
  * A role that is already set but not in this list is still shown by the table.
  *
  * @param kind type of the states of the table
  */
 export function getRoleOptions(kind: 'boolean' | 'number'): { value: string; title: string }[] {
-    return roles
-        .filter(role => role.kind === 'any' || role.kind === kind || (kind === 'number' && role.kind === 'string'))
-        .map(role => ({ value: role.value, title: role.title }));
+    const order: Record<string, number> =
+        kind === 'boolean' ? { any: 0, boolean: 1 } : { any: 0, number: 1, string: 2, boolean: 3 };
+    return (
+        roles
+            .filter(role => order[role.kind] !== undefined)
+            // stable sort keeps the order of roles.json inside each kind
+            .sort((a, b) => order[a.kind] - order[b.kind])
+            .map(role => ({ value: role.value, title: role.title }))
+    );
 }
