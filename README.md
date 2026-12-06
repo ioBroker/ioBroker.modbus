@@ -461,7 +461,7 @@ There are some programs in folder `test` to test the TCP communication:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 9.7.0 (2026-12-06)
 * (@Schimi1983) README: quick start, common problems, the settings that were missing (e.g. multiple device IDs, max address gap, serving the data as TCP slave) and how to read single bits. The SSL section describes the certificate selection of the settings
 * (@Schimi1983) Configuration: the role list of each register tab offers the roles that fit (on/off roles for coils and discrete inputs; number and text roles for registers, followed by the on/off roles for single bits). A new first row gets a fitting role instead of "level". A role that is set but not in the list stays visible and can still be imported in the TSV/CSV/JSON dialog
 * (@Schimi1983) A formula of a register is prepared once and not again on every poll, which takes less time per poll. A formula with an error is reported once in the log and not on every poll
@@ -489,11 +489,6 @@ There are some programs in folder `test` to test the TCP communication:
 * (@LoPromise, @GermanBluefox) Settings for retries of reads and writes after a timeout or a lost connection
 * (@GermanBluefox) Updated `@iobroker/modbus` to 7.12.0: pending requests are rejected at once when the connection closes; read and write retries
 * (@GermanBluefox) Template library: files marked as optional in the template (e.g. registers of a newer firmware) are not preselected
-
-### 9.4.0 (2026-11-13)
-* (@GermanBluefox) Template library: a template with only one register file shows it checked and disabled
-* (@GermanBluefox) Updated `@iobroker/modbus` to 7.11.0
-* (@GermanBluefox) Device detection: each read waits at most 2 seconds, and a device that does not answer a read no longer closes the connection
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
