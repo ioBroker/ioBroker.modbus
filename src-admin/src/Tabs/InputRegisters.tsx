@@ -218,6 +218,8 @@ export default class InputRegisters extends BaseRegisters {
                     'int64lestr',
                     'doublebe',
                     'doublele',
+                    'doublesw',
+                    'doublesb',
                 ].includes(value as Modbus.RegisterEntryType)
             ) {
                 data[index].len = 4;
