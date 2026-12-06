@@ -21,7 +21,14 @@ export default class InputRegisters extends BaseRegisters {
             { name: 'factor', title: 'Factor', type: 'text', width: 20, expert: true },
             { name: 'offset', title: 'Offset', type: 'text', width: 20, expert: true },
             { name: 'formula', title: 'Formula', type: 'text', formulaDisabled: true, expert: true },
-            { name: 'role', title: 'Role', type: 'select', options: getRoleOptions('number'), sorted: true },
+            {
+                name: 'role',
+                title: 'Role',
+                type: 'select',
+                options: getRoleOptions('number'),
+                freeValue: true,
+                sorted: true,
+            },
             { name: 'room', title: 'Room', type: 'rooms' },
             { name: 'cw', title: 'CW', type: 'checkbox', tooltip: 'Cyclic write' },
             {

@@ -159,7 +159,11 @@ function parse(
                     (item as unknown as Record<string, boolean>)[field.name] = raw === true || raw === 'true';
                 } else {
                     const value = selectDefault(field, raw === undefined || raw === null ? '' : String(raw));
-                    if (field.type === 'select' && !field.options?.map(option => option.value).includes(value)) {
+                    if (
+                        field.type === 'select' &&
+                        !field.freeValue &&
+                        !field.options?.map(option => option.value).includes(value)
+                    ) {
                         errors.push(
                             <>
                                 Value <i>{value}</i> is wrong for field <i>{field.name}</i> in position{' '}
@@ -203,6 +207,7 @@ function parse(
             }
             if (
                 fields[index].type === 'select' &&
+                !fields[index].freeValue &&
                 !fields[index].options?.map(option => option.value).includes(value as string)
             ) {
                 errors.push(
