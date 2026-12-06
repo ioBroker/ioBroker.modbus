@@ -463,6 +463,7 @@ There are some programs in folder `test` to test the TCP communication:
 -->
 ### **WORK IN PROGRESS**
 * (@Schimi1983) README: quick start, common problems, the settings that were missing (e.g. multiple device IDs, max address gap, serving the data as TCP slave) and how to read single bits. The SSL section describes the certificate selection of the settings
+* (@Schimi1983) Configuration: the role list of each register tab offers the roles that fit (on/off roles for coils and discrete inputs; number and text roles for registers, followed by the on/off roles for single bits). A new first row gets a fitting role instead of "level". A role that is set but not in the list stays visible and can still be imported in the TSV/CSV/JSON dialog
 * (@Schimi1983) A formula of a register is prepared once and not again on every poll, which takes less time per poll. A formula with an error is reported once in the log and not on every poll
 * (@Schimi1983) The states of the adapter itself get official roles: `info.pollTime`, `info.adapterStarts` and the read counters under `readNotify` get the role `value`. `info.adapterStarts` is read-only
 * (@GermanBluefox) New data types "Double (Big Endian Word Swap)" (`doublesw`, the four registers in reverse order) and "Double (Big Endian Byte Swap)" (`doublesb`, the bytes of each register swapped) (issue #351)

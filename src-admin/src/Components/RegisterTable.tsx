@@ -92,6 +92,23 @@ const styles: Record<string, any> = {
     },
 };
 
+/**
+ * Options of a select, plus the current value if it is not one of them,
+ * so a value from a template or an older version stays visible and selected.
+ *
+ * @param options options of the field
+ * @param value current value of the cell
+ */
+function withValue(
+    options: Array<{ value: string; title: string }> | undefined,
+    value: unknown,
+): Array<{ value: string; title: string }> | undefined {
+    if (!options || typeof value !== 'string' || !value || options.some(option => option.value === value)) {
+        return options;
+    }
+    return [...options, { value, title: value }];
+}
+
 const DataCell = (props: {
     themeType: ThemeType;
     sortedItem: { $index: number; item: Record<string, any> };
@@ -166,7 +183,8 @@ const DataCell = (props: {
     } else if (field.type === 'select') {
         if (!editMode) {
             const option = field.options?.find(option => option.value === item[field.name]);
-            result = option?.title || '';
+            // a value that is not offered (e.g. a role from a template or an older version) is shown as it is
+            result = option ? option.title : typeof item[field.name] === 'string' ? item[field.name] : '';
         } else {
             result = (
                 <Select
@@ -180,7 +198,7 @@ const DataCell = (props: {
                     onChange={e => props.changeParam(sortedItem.$index, field.name, e.target.value)}
                     style={styles.tableSelectContainer}
                 >
-                    {field.options?.map(option => (
+                    {withValue(field.options, item[field.name])?.map(option => (
                         <MenuItem
                             key={option.value}
                             value={option.value}

@@ -1,11 +1,8 @@
-import roles from '../data/roles.json';
-import { parseAddress } from '../Components/Utils';
+import { getRoleOptions, parseAddress } from '../Components/Utils';
 
 import BaseRegisters from './BaseRegisters';
 import type { RegisterField } from '../types';
 import type { Modbus } from '@iobroker/modbus';
-
-const rolesTyped: { value: string; title: string }[] = roles;
 
 export default class DiscreteInputs extends BaseRegisters {
     nativeField: Modbus.RegisterType = 'disInputs';
@@ -18,7 +15,14 @@ export default class DiscreteInputs extends BaseRegisters {
             { name: 'name', title: 'Name', type: 'text', sorted: true },
             { name: 'description', title: 'Description', type: 'text', sorted: true },
             { name: 'formula', title: 'Formula', type: 'text', expert: true, formulaDisabled: true },
-            { name: 'role', title: 'Role', type: 'select', options: rolesTyped, sorted: true },
+            {
+                name: 'role',
+                title: 'Role',
+                type: 'select',
+                options: getRoleOptions('boolean'),
+                freeValue: true,
+                sorted: true,
+            },
             { name: 'room', title: 'Room', type: 'rooms' },
             { name: 'cw', title: 'CW', type: 'checkbox', tooltip: 'Cyclic write' },
             {
@@ -68,7 +72,7 @@ export default class DiscreteInputs extends BaseRegisters {
             newItem.cw = lastItem.cw;
             newItem.isScale = lastItem.isScale;
         } else {
-            newItem.role = 'level';
+            newItem.role = 'indicator';
             newItem._address = this.props.native.params.showAliases ? 10001 : 0;
         }
         newItem.address = this.addressToCanonical(newItem._address);

@@ -1,9 +1,8 @@
 import { I18n } from '@iobroker/gui-components';
 
 import BaseRegisters from './BaseRegisters';
-import { parseAddress } from '../Components/Utils';
+import { getRoleOptions, parseAddress } from '../Components/Utils';
 
-import roles from '../data/roles.json';
 import types from '../data/types.json';
 import type { RegisterField } from '../types';
 import type { Modbus } from '@iobroker/modbus';
@@ -27,7 +26,14 @@ export default class HoldingRegisters extends BaseRegisters {
             { name: 'factor', title: 'Factor', type: 'text', width: 20, expert: true },
             { name: 'offset', title: 'Offset', type: 'text', width: 20, expert: true },
             { name: 'formula', title: 'Formula', type: 'text', expert: true, formulaDisabled: true },
-            { name: 'role', title: 'Role', type: 'select', options: roles, sorted: true },
+            {
+                name: 'role',
+                title: 'Role',
+                type: 'select',
+                options: getRoleOptions('number'),
+                freeValue: true,
+                sorted: true,
+            },
             { name: 'room', title: 'Room', type: 'rooms' },
             { name: 'poll', title: 'Poll', type: 'checkbox', tooltip: 'Enable polling of data point' },
             { name: 'wp', title: 'WP', type: 'checkbox', tooltip: 'Write pulses (true → false edge)', expert: true },
