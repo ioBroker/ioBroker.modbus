@@ -1,4 +1,9 @@
 # Older changes
+## 9.5.0 (2026-11-19)
+* (@LoPromise, @GermanBluefox) Settings for retries of reads and writes after a timeout or a lost connection
+* (@GermanBluefox) Updated `@iobroker/modbus` to 7.12.0: pending requests are rejected at once when the connection closes; read and write retries
+* (@GermanBluefox) Template library: files marked as optional in the template (e.g. registers of a newer firmware) are not preselected
+
 ## 9.4.0 (2026-11-13)
 * (@GermanBluefox) Template library: a template with only one register file shows it checked and disabled
 * (@GermanBluefox) Updated `@iobroker/modbus` to 7.11.0
