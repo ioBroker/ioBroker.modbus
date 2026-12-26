@@ -1,9 +1,9 @@
 {
     "extends": "../tsconfig.json",
     "compilerOptions": {
-        // The test files live outside src/, so widen the root and add the
+        // The test files live outside src/ and import from it, so widen the root to the repo and add the
         // globals the tests need (node built-ins + the mocha describe/it API).
-        "rootDir": ".",
+        "rootDir": "..",
         "types": ["@iobroker/types", "node", "mocha"]
     },
     "include": ["./**/*.ts"]
