@@ -1,5 +1,11 @@
 import ModbusTemplate from '@iobroker/modbus';
 import type { AdapterOptions } from '@iobroker/adapter-core';
+import {
+    configurePerDeviceSerial,
+    describeSettings,
+    installPerDeviceSerialTransport,
+    parseDeviceSerial,
+} from './lib/perDeviceSerial';
 
 /** One read request of the device detection (template library) */
 interface ReadRequest {
@@ -64,8 +70,49 @@ export class ModbusAdapter extends ModbusTemplate {
                         await this.setForeignObjectAsync(`system.adapter.${this.namespace}`, obj);
                     }
                 }
+                await this.setupPerDeviceSerial();
             },
         });
+    }
+
+    /**
+     * Devices with their own serial settings on one RTU bus (master, serial, several device IDs): use the transport
+     * that switches the settings per request. Without such a device nothing changes.
+     */
+    private async setupPerDeviceSerial(): Promise<void> {
+        const params = this.config.params as unknown as Record<string, unknown>;
+        const isSlave = params.slave === '1' || params.slave === 1 || params.slave === true;
+        const multiDeviceId = params.multiDeviceId === true || params.multiDeviceId === 'true';
+        if (params.type !== 'serial' || isSlave || !multiDeviceId) {
+            return;
+        }
+        const deviceSerial = parseDeviceSerial((this.config as unknown as { deviceTimeouts?: unknown }).deviceTimeouts);
+        const ids = Object.keys(deviceSerial);
+        if (!ids.length) {
+            return;
+        }
+        // the master opens the port by its path; a port chosen by its USB ID is resolved to the path first
+        const ports = new Set<string>([params.comName as string]);
+        if (params.selectBy === 'device' && params.comDeviceId) {
+            ports.add(await this.resolveSerialPort(params.comDeviceId as string));
+        }
+        for (const port of ports) {
+            if (port) {
+                configurePerDeviceSerial(port, deviceSerial);
+            }
+        }
+        installPerDeviceSerialTransport();
+        const defaults = {
+            baudRate: parseInt(params.baudRate as string, 10) || 9600,
+            dataBits: (parseInt(params.dataBits as string, 10) || 8) as 8,
+            stopBits: (parseFloat(params.stopBits as string) || 1) as 1,
+            parity: ((params.parity as string) || 'none') as 'none',
+        };
+        this.log.info(
+            `Per-device serial settings: ${ids
+                .map(id => `DevID_${id} ${describeSettings({ ...defaults, ...deviceSerial[Number(id)] })}`)
+                .join(', ')}; others ${describeSettings(defaults)}`,
+        );
     }
 
     public override async processMessage(obj: ioBroker.Message): Promise<void> {
