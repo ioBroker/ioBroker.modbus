@@ -38,6 +38,10 @@ class FakeBus {
     public opened: SerialSettings[] = [];
     public writes: { unit: number; settings: SerialSettings }[] = [];
     public open = 0;
+    /** called with every new port, before it opens: lets a test close the client at that moment */
+    public onCreate?: (count: number) => void;
+    /** the next open fails as with a port that another process holds */
+    public failNextOpen = false;
     public constructor(private readonly devices: Record<number, FakeDevice>) {}
 
     public factory = (options: { path: string } & SerialSettings): PortLike => {
@@ -48,11 +52,21 @@ class FakeBus {
             parity: options.parity,
         };
         this.opened.push(settings);
-        this.open++;
-        assert.ok(this.open <= 1, 'two ports open at the same time');
         const port = new EventEmitter() as EventEmitter & PortLike;
-        let isOpen = true;
-        setImmediate(() => port.emit('open'));
+        // as serialport: the port opens asynchronously, and a second open of the device fails
+        let isOpen = false;
+        const fail = this.failNextOpen || this.open > 0;
+        this.failNextOpen = false;
+        setImmediate(() => {
+            if (fail) {
+                port.emit('error', new Error('Error Resource temporarily unavailable Cannot lock port'));
+                return;
+            }
+            isOpen = true;
+            this.open++;
+            port.emit('open');
+        });
+        this.onCreate?.(this.opened.length);
         port.write = (frame: Buffer, cb?: (err?: Error | null) => void): boolean => {
             assert.ok(isOpen, 'write to a closed port');
             assert.strictEqual(crc16modbus(frame), 0, 'request with wrong CRC');
@@ -84,6 +98,12 @@ class FakeBus {
             return true;
         };
         port.close = (cb?: (err?: Error | null) => void): boolean => {
+            if (!isOpen) {
+                // as serialport: closing a port that is still opening fails, and the port opens anyway
+                const err = new Error('Port is not open');
+                cb ? setImmediate(() => cb(err)) : setImmediate(() => port.emit('error', err));
+                return false;
+            }
             isOpen = false;
             this.open--;
             setImmediate(() => {
@@ -224,6 +244,52 @@ describe('per-device serial transport', () => {
             client.close();
             await new Promise(resolve => setTimeout(resolve, 20));
             assert.strictEqual(bus.opened.length, 0);
+        });
+
+        it('leaves no port open when close() comes while the port is opening', async () => {
+            const bus = new FakeBus({ 2: { settings: STATION, registers: { 0: 9 } } });
+            const client = createClient(bus, '/dev/fake-close-opening', STATION);
+            bus.onCreate = count => count === 1 && client.close();
+            await new Promise(resolve => setTimeout(resolve, 30));
+            assert.strictEqual(bus.open, 0, 'the port opened after close() stays open');
+            client.connect();
+            await whenReady(client);
+            assert.deepStrictEqual(Array.from((await client.readHoldingRegisters(2, 0, 1)).register), [9]);
+            client.close();
+            await new Promise(resolve => setTimeout(resolve, 10));
+            assert.strictEqual(bus.open, 0);
+        });
+
+        it('leaves no port open when close() comes while switching, and reconnects', async () => {
+            const bus = new FakeBus({ 2: { settings: STATION, registers: { 0: 7 } } });
+            configurePerDeviceSerial('/dev/fake-close-switch', { 2: STATION });
+            const client = createClient(bus, '/dev/fake-close-switch', WALLBOX);
+            await whenReady(client);
+            // the master closes the client while the request to the station reopens the port
+            bus.onCreate = count => count === 2 && client.close();
+            await assert.rejects(client.readHoldingRegisters(2, 0, 1));
+            await new Promise(resolve => setTimeout(resolve, 30));
+            assert.strictEqual(bus.open, 0, 'a port stays open after close()');
+            bus.onCreate = undefined;
+            client.connect();
+            await whenReady(client);
+            assert.deepStrictEqual(Array.from((await client.readHoldingRegisters(2, 0, 1)).register), [7]);
+            client.close();
+        });
+
+        it('connects again after the port could not be opened', async () => {
+            const bus = new FakeBus({ 2: { settings: STATION, registers: { 0: 3 } } });
+            bus.failNextOpen = true;
+            const client = createClient(bus, '/dev/fake-locked', STATION);
+            const errors: string[] = [];
+            client.on('error', (err: Error) => errors.push(err.message));
+            await new Promise(resolve => setTimeout(resolve, 20));
+            assert.ok(errors.some(e => e.includes('Cannot lock port')));
+            // the reconnect of the master
+            client.connect();
+            await whenReady(client);
+            assert.deepStrictEqual(Array.from((await client.readHoldingRegisters(2, 0, 1)).register), [3]);
+            client.close();
         });
 
         it('reports a closed port when the user closes it', async () => {

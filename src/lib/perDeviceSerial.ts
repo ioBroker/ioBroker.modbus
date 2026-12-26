@@ -180,6 +180,10 @@ export class PerDeviceSerialClient extends ModbusClientCore {
     private active: SerialSettings | null = null;
     /** Ports closed only to reopen them with other settings: their `close` event is not a lost connection */
     private readonly discarded = new WeakSet<PortLike>();
+    /** Ports that reached 'open': only these can be closed, `serialport` refuses to close a port that is opening */
+    private readonly openedPorts = new WeakSet<PortLike>();
+    /** Resolves when the device is free: the last port that was given up has closed */
+    private released: Promise<void> = Promise.resolve();
     /** Sends one after another, also while a port is reopened */
     private sending: Promise<void> = Promise.resolve();
     /**
@@ -256,42 +260,77 @@ export class PerDeviceSerialClient extends ModbusClientCore {
         const port = this.port;
         this.port = null;
         this.active = null;
-        port?.close();
+        // a port that is still opening is closed by its 'open' handler, as the generation changed
+        if (port && this.openedPorts.has(port)) {
+            void this.release(port, false);
+        }
     }
 
-    private openPort(settings: SerialSettings): Promise<void> {
-        const generation = this.generation;
-        return this.factory.then(
-            factory =>
-                new Promise<void>((resolve, reject) => {
+    /** Close an open port; `quiet`: without reporting a lost connection (a switch or a port nobody wants) */
+    private release(port: PortLike, quiet: boolean): Promise<void> {
+        if (quiet) {
+            this.discarded.add(port);
+        }
+        this.released = new Promise<void>(resolve => port.close(() => resolve()));
+        return this.released;
+    }
+
+    /**
+     * Open the port. `generation` is the one of the request that wants it: after a `close()` in between, no port
+     * is opened, and one that is opening is closed again as soon as it is open.
+     */
+    private openPort(settings: SerialSettings, generation = this.generation): Promise<void> {
+        return this.factory.then(async factory => {
+            // a port given up just before may still hold the device ("Cannot lock port")
+            await this.released;
+            if (generation !== this.generation) {
+                throw new Error('closed while connecting');
+            }
+            return new Promise<void>((resolve, reject) => {
+                let opened = false;
+                const port = factory({ path: this.portName, ...settings });
+                this.port = port;
+                this.active = settings;
+                port.on('open', () => {
+                    opened = true;
+                    this.openedPorts.add(port);
                     if (generation !== this.generation) {
+                        if (this.port === port) {
+                            this.port = null;
+                            this.active = null;
+                        }
+                        void this.release(port, true);
                         reject(new Error('closed while connecting'));
                         return;
                     }
-                    let opened = false;
-                    const port = factory({ path: this.portName, ...settings });
-                    this.port = port;
-                    this.active = settings;
-                    port.on('open', () => {
-                        opened = true;
-                        resolve();
-                    });
-                    port.on('error', (err: Error) => {
-                        if (!opened) {
-                            reject(err);
+                    resolve();
+                });
+                port.on('error', (err: Error) => {
+                    if (!opened) {
+                        // not opened: forget it, so that the next connect() opens a new port
+                        this.discarded.add(port);
+                        if (this.port === port) {
+                            this.port = null;
+                            this.active = null;
                         }
-                        if (!this.discarded.has(port)) {
+                        reject(err);
+                        if (generation === this.generation) {
                             this.emit('error', err);
                         }
-                    });
-                    port.on('data', (data: Buffer) => {
-                        if (port === this.port) {
-                            this.onSerialData(data);
-                        }
-                    });
-                    port.on('close', () => this.onPortClosed(port));
-                }),
-        );
+                        return;
+                    }
+                    if (!this.discarded.has(port)) {
+                        this.emit('error', err);
+                    }
+                });
+                port.on('data', (data: Buffer) => {
+                    if (port === this.port) {
+                        this.onSerialData(data);
+                    }
+                });
+                port.on('close', () => this.onPortClosed(port));
+            });
+        });
     }
 
     private onPortClosed(port: PortLike): void {
@@ -309,14 +348,13 @@ export class PerDeviceSerialClient extends ModbusClientCore {
     }
 
     /** Close the port without reporting a lost connection, and open it again with other settings */
-    private async switchTo(settings: SerialSettings): Promise<void> {
+    private async switchTo(settings: SerialSettings, generation: number): Promise<void> {
         const old = this.port;
         if (old) {
-            this.discarded.add(old);
-            await new Promise<void>(resolve => old.close(() => resolve()));
+            await this.release(old, true);
         }
         this.buffer = Buffer.alloc(0);
-        await this.openPort(settings);
+        await this.openPort(settings, generation);
         await sleep(interFrameGapMs(settings));
     }
 
@@ -327,14 +365,19 @@ export class PerDeviceSerialClient extends ModbusClientCore {
             this.connect();
             return;
         }
+        const generation = this.generation;
         const wanted = this.settingsFor(unit);
         if (!sameSettings(this.active, wanted)) {
             this.log.debug(
                 `[DevID_${unit}] switch serial ${this.active ? describeSettings(this.active) : '-'} -> ${describeSettings(wanted)}`,
             );
             try {
-                await this.switchTo(wanted);
+                await this.switchTo(wanted, generation);
             } catch (err) {
+                if (generation !== this.generation) {
+                    // closed on purpose while switching: the request times out, the master reconnects
+                    return;
+                }
                 // the port could not be reopened: the master reconnects
                 this.port = null;
                 this.active = null;
