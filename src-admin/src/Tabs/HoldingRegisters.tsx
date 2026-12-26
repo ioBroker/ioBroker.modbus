@@ -51,6 +51,7 @@ export default class HoldingRegisters extends BaseRegisters {
                 width: 30,
                 expert: true,
                 tooltip: 'Function code for writes',
+                optional: true,
             },
             {
                 name: 'isScale',
