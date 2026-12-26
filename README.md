@@ -83,6 +83,14 @@ Only for a master. For a gateway or an RS485 bus with several devices: each regi
 Under "Per-device timeouts" a device that answers slowly can get its own read timeout. A device ID appears there
 after it is used in the register tables; an empty field uses the global "Read timeout".
 
+#### Devices with different serial settings on one bus
+With a serial connection the table is called "Per-device settings" and has the columns baud rate, parity, data bits
+and stop bits. A device with its own values can share the RS485 bus with devices that use other values, e.g. a
+wallbox at 19200 8E1 and a weather station at 4800 8N1: before each request the port is reopened with the settings
+of the addressed device (about 50 ms), and the Modbus silent interval of 3.5 characters is kept. The other devices
+see a frame at a foreign rate as noise and drop it. Only this master may send on the bus. An empty field uses the
+global serial setting; without any device-specific serial value nothing changes.
+
 Every device gets the state `info.devices.<id>.connected`: `true` if it answered in the last poll cycle. A device
 counts as answering for any answer, also an exception like "Illegal data address", but not for a timeout or the
 exceptions 0x0A/0x0B with which a gateway reports that the device behind it does not answer. `info.connection` is
@@ -474,6 +482,9 @@ There are some programs in folder `test` to test the TCP communication:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@ChristianSchindler) Serial master: devices with different baud rate, parity, data bits or stop bits on one RS485 bus. They are set per device ID under "Per-device settings"; before each request the port is reopened with the settings of the device
+
 ### 9.8.0 (2026-12-19)
 * (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
 * (@GermanBluefox, @Schimi1983) A device that does not answer is shown (@iobroker/modbus issue #45): any answer counts, also an exception, but not a timeout or the exceptions 0x0A/0x0B of a gateway whose device is off. With multiple device IDs every device gets the state `info.devices.<id>.connected`. `info.connection` is `false` only if no device answered in the poll cycle, also for a single device behind a gateway that is off. One warning when a device stops answering, one info when it answers again
