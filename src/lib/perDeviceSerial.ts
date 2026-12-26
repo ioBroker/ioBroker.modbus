@@ -182,6 +182,13 @@ export class PerDeviceSerialClient extends ModbusClientCore {
     private readonly discarded = new WeakSet<PortLike>();
     /** Sends one after another, also while a port is reopened */
     private sending: Promise<void> = Promise.resolve();
+    /**
+     * A connection is being opened: the constructor and the master both call `connect()` before `serialport` is
+     * loaded, and a second port on the same device would fail with "Cannot lock port"
+     */
+    private connecting = false;
+    /** Counts `close()` calls: a port that is still being opened when `close()` comes is not opened any more */
+    private generation = 0;
     private readonly unitId: number;
     private readonly portName: string;
     private readonly defaults: SerialSettings;
@@ -207,7 +214,9 @@ export class PerDeviceSerialClient extends ModbusClientCore {
         this.on('send', (pdu: Buffer, unitId?: number) => {
             this.sending = this.sending.then(() => this.send(pdu, unitId));
         });
-        void this.factory.then(() => this.connect());
+        // connect once serialport is loaded, unless close() came first
+        const generation = this.generation;
+        void this.factory.then(() => generation === this.generation && this.connect());
     }
 
     /** The serial settings for a unit: its own fields over the global settings */
@@ -217,7 +226,7 @@ export class PerDeviceSerialClient extends ModbusClientCore {
 
     /** Open the port with the settings of the default unit, if it is not open */
     public connect(): void {
-        if (this.port) {
+        if (this.port || this.connecting) {
             return;
         }
         if (!this.portName) {
@@ -227,19 +236,23 @@ export class PerDeviceSerialClient extends ModbusClientCore {
         this.buffer = Buffer.alloc(0);
         const settings = this.settingsFor(this.unitId);
         this.log.debug(`connect to serial ${this.portName} with ${describeSettings(settings)}`);
-        this.openPort(settings).then(
-            () => {
-                this.emit('connect');
-                this.setState('ready');
-            },
-            // reported by the error listener
-            () => {},
-        );
+        this.connecting = true;
+        this.openPort(settings)
+            .then(
+                () => {
+                    this.emit('connect');
+                    this.setState('ready');
+                },
+                // reported by the error listener
+                () => {},
+            )
+            .finally(() => (this.connecting = false));
     }
 
     public reconnect(): void {}
 
     public close(): void {
+        this.generation++;
         const port = this.port;
         this.port = null;
         this.active = null;
@@ -247,9 +260,14 @@ export class PerDeviceSerialClient extends ModbusClientCore {
     }
 
     private openPort(settings: SerialSettings): Promise<void> {
+        const generation = this.generation;
         return this.factory.then(
             factory =>
                 new Promise<void>((resolve, reject) => {
+                    if (generation !== this.generation) {
+                        reject(new Error('closed while connecting'));
+                        return;
+                    }
                     let opened = false;
                     const port = factory({ path: this.portName, ...settings });
                     this.port = port;

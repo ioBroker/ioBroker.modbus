@@ -206,6 +206,26 @@ describe('per-device serial transport', () => {
             client.close();
         });
 
+        it('opens one port when connect() is called again before serialport is loaded (master + constructor)', async () => {
+            const bus = new FakeBus({ 2: { settings: STATION, registers: { 0: 5 } } });
+            const client = createClient(bus, '/dev/fake-twice', STATION);
+            // the master calls connect() right after creating the client, as the constructor does
+            client.connect();
+            client.connect();
+            await whenReady(client);
+            assert.strictEqual(bus.opened.length, 1);
+            assert.deepStrictEqual(Array.from((await client.readHoldingRegisters(2, 0, 1)).register), [5]);
+            client.close();
+        });
+
+        it('does not open a port when close() comes while connecting', async () => {
+            const bus = new FakeBus({});
+            const client = createClient(bus, '/dev/fake-early-close', STATION);
+            client.close();
+            await new Promise(resolve => setTimeout(resolve, 20));
+            assert.strictEqual(bus.opened.length, 0);
+        });
+
         it('reports a closed port when the user closes it', async () => {
             const bus = new FakeBus({});
             const client = createClient(bus, '/dev/fake-close', STATION);
