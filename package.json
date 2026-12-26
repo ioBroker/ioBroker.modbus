@@ -59,7 +59,7 @@
     "test:types": "tsc -p test/tsconfig.json",
     "test:integration": "mocha test/testAdapter.ts --exit",
     "test:package": "mocha test/testPackageFiles.ts --exit",
-    "test:unit": "mocha test/testUnit.ts test/testMaxBlock.ts --exit",
+    "test:unit": "mocha test/testUnit.ts test/testMaxBlock.ts test/testTsvColumns.ts --exit",
     "test": "npm run test:types && npm run test:package && npm run test:unit && npm run test:integration",
     "release": "release-script",
     "lint": "eslint -c eslint.config.mjs",
