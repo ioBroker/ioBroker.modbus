@@ -6,7 +6,8 @@ interface SerialMaster {
     keepConnectionOnTimeout: boolean;
     modbusClient?: {
         keepConnectionOnTimeout: boolean;
-        on(event: 'requestTimeout', listener: () => void): unknown;
+        silentUnits: Set<number>;
+        on(event: 'requestTimeout' | 'connect', listener: () => void): unknown;
         inState(state: string): boolean;
         setState(state: string): void;
     };
@@ -32,4 +33,7 @@ export function keepSerialConnection(master: unknown): void {
         client.setState('init');
         setTimeout(() => client.inState('init') && client.setState('ready'), PAUSE_MS);
     });
+    // If no device answers, the master reconnects. Then every device gets a new chance: otherwise the first timeout
+    // would reconnect again, and a device that is back would not be polled
+    client.on('connect', () => client.silentUnits.clear());
 }

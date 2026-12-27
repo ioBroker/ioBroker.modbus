@@ -101,6 +101,18 @@ describe('silent device on a serial bus (issue #432)', () => {
         master.close();
     });
 
+    it('reconnects if no device answers, and then polls every device again', async () => {
+        const { master, client, requests, closed } = await startMaster(() => undefined);
+        // the master must not open a real port
+        client.connect = () => {};
+        await sleep(1400);
+        assert.strictEqual(closed(), true, 'the port was not closed');
+        assert.ok(requests.some(r => r[0] === 2));
+        client.emit('connect');
+        assert.strictEqual(client.silentUnits.size, 0);
+        master.close();
+    });
+
     it('does not take a late answer for the next request to the same device', async () => {
         const { master, client } = await startMaster((_unit, address) => (address === 7 ? TIMEOUT + 30 : 40));
         const late = client.readHoldingRegisters(1, 7, 1);
