@@ -1,5 +1,6 @@
 import ModbusTemplate from '@iobroker/modbus';
 import type { AdapterOptions } from '@iobroker/adapter-core';
+import { keepSerialConnection } from './lib/keepSerialConnection';
 
 /** One read request of the device detection (template library) */
 interface ReadRequest {
@@ -66,6 +67,14 @@ export class ModbusAdapter extends ModbusTemplate {
                 }
             },
         });
+    }
+
+    public override async main(): Promise<void> {
+        await super.main();
+        const params = this.config.params as unknown as Record<string, unknown>;
+        if (params.type === 'serial' && (params.multiDeviceId === true || params.multiDeviceId === 'true')) {
+            keepSerialConnection(this.modbus);
+        }
     }
 
     public override async processMessage(obj: ioBroker.Message): Promise<void> {

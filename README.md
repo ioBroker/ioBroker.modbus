@@ -197,7 +197,7 @@ one RS485 bus. The retry interval is the delay before each retry in milliseconds
 ### Keep the connection on a timeout
 Only for a master over TCP, UDP or TCP with SSL. For gateways with several devices behind them: if one device does
 not answer, only its request fails and the connection stays open for the other devices. The connection is still
-re-established, when no device answers anymore.
+re-established, when no device answers anymore. Over a serial connection with multiple device IDs this is always on.
 
 ### Disable connection error logging
 Connection errors are not written to the log, e.g. for a device that is switched off at night.
@@ -474,6 +474,9 @@ There are some programs in folder `test` to test the TCP communication:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@ChristianSchindler) Serial master with multiple device IDs: a device that does not answer no longer blocks the others (issue #432)
+
 ### 9.8.0 (2026-12-19)
 * (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
 * (@GermanBluefox, @Schimi1983) A device that does not answer is shown (@iobroker/modbus issue #45): any answer counts, also an exception, but not a timeout or the exceptions 0x0A/0x0B of a gateway whose device is off. With multiple device IDs every device gets the state `info.devices.<id>.connected`. `info.connection` is `false` only if no device answered in the poll cycle, also for a single device behind a gateway that is off. One warning when a device stops answering, one info when it answers again
