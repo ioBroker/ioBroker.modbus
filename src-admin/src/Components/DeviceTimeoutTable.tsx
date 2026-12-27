@@ -3,13 +3,22 @@ import React from 'react';
 import { Alert, Box, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography } from '@mui/material';
 
 import { I18n } from '@iobroker/gui-components';
+import type { ConfigItemPanel, ConfigItemSelect } from '@iobroker/json-config';
 import type { Modbus } from '@iobroker/modbus';
 
-/** Per-device settings entry. */
+/** Per-device settings entry. The serial fields apply only to a serial master (per-device serial transport). */
 interface DeviceEntry {
     timeout?: number;
     waitTime?: number;
+    baudRate?: number;
+    parity?: string;
+    dataBits?: number;
+    stopBits?: number;
 }
+
+type SerialField = 'baudRate' | 'parity' | 'dataBits' | 'stopBits';
+
+const SERIAL_FIELDS: SerialField[] = ['baudRate', 'dataBits', 'stopBits', 'parity'];
 
 /**
  * `deviceTimeouts` is stored at the top level of the native config (sibling to the register
@@ -21,6 +30,8 @@ type ConfigWithTimeouts = Modbus.ModbusAdapterConfig & { deviceTimeouts?: { [dev
 interface DeviceTimeoutTableProps {
     native: Modbus.ModbusAdapterConfig;
     onChange: (native: Modbus.ModbusAdapterConfig) => void;
+    /** The connection settings: the serial fields offer the same options as there */
+    connection: ConfigItemPanel;
 }
 
 /** Collect all distinct device IDs actually used across the four register tables. */
@@ -58,19 +69,30 @@ export default function DeviceTimeoutTable(props: DeviceTimeoutTableProps): Reac
     const globalWaitTime = parseInt(props.native.params?.waitTime as string, 10);
     const globalWaitTimePlaceholder = `${isNaN(globalWaitTime) ? 50 : globalWaitTime}`;
 
+    const isSerial = props.native.params?.type === 'serial';
+    const serialItems = SERIAL_FIELDS.map(field => ({ ...(props.connection.items[field] as ConfigItemSelect), field }));
+    const globalSerial: Record<SerialField, string> = {
+        baudRate: `${props.native.params?.baudRate ?? 9600}`,
+        parity: `${props.native.params?.parity || 'none'}`,
+        dataBits: `${props.native.params?.dataBits ?? 8}`,
+        stopBits: `${props.native.params?.stopBits ?? 1}`,
+    };
+
     const setField = (id: number, field: keyof DeviceEntry, value: string): void => {
         const native: ConfigWithTimeouts = JSON.parse(JSON.stringify(props.native));
         const timeouts = { ...(native.deviceTimeouts || {}) };
         const entry: DeviceEntry = { ...(timeouts[`${id}`] || {}) };
-        const num = parseInt(value, 10);
+        const num = field === 'stopBits' ? parseFloat(value) : parseInt(value, 10);
         // timeout must be > 0; waitTime may be 0 (no wait). Empty/invalid removes the field.
         const min = field === 'timeout' ? 1 : 0;
-        if (value === '' || isNaN(num) || num < min) {
+        if (field === 'parity') {
+            entry.parity = value || undefined;
+        } else if (value === '' || isNaN(num) || num < min) {
             delete entry[field];
         } else {
             entry[field] = num;
         }
-        if (entry.timeout === undefined && entry.waitTime === undefined) {
+        if (Object.values(entry).every(v => v === undefined)) {
             delete timeouts[`${id}`];
         } else {
             timeouts[`${id}`] = entry;
@@ -85,7 +107,7 @@ export default function DeviceTimeoutTable(props: DeviceTimeoutTableProps): Reac
                 variant="h6"
                 gutterBottom
             >
-                {I18n.t('Per-device timeouts')}
+                {I18n.t(isSerial ? 'Per-device settings' : 'Per-device timeouts')}
             </Typography>
             <Alert
                 severity="info"
@@ -95,16 +117,29 @@ export default function DeviceTimeoutTable(props: DeviceTimeoutTableProps): Reac
                     'Device IDs appear here only after they are used in the register tables. Leave a field empty to use the global value.',
                 )}
             </Alert>
+            {isSerial ? (
+                <Alert
+                    severity="info"
+                    sx={{ mb: 1 }}
+                >
+                    {I18n.t(
+                        'Devices with other serial settings can share the bus: before each request the port is reopened with the settings of the device. Only the master may send on the bus.',
+                    )}
+                </Alert>
+            ) : null}
             {deviceIds.length ? (
                 <Table
                     size="small"
-                    style={{ maxWidth: 650 }}
+                    style={{ maxWidth: isSerial ? 1100 : 650 }}
                 >
                     <TableHead>
                         <TableRow>
                             <TableCell>{I18n.t('Device ID')}</TableCell>
                             <TableCell>{I18n.t('Timeout (ms)')}</TableCell>
                             <TableCell>{I18n.t('Wait time (ms)')}</TableCell>
+                            {isSerial
+                                ? serialItems.map(c => <TableCell key={c.field}>{I18n.t(c.label as string)}</TableCell>)
+                                : null}
                         </TableRow>
                     </TableHead>
                     <TableBody>
@@ -135,6 +170,32 @@ export default function DeviceTimeoutTable(props: DeviceTimeoutTableProps): Reac
                                             onChange={e => setField(id, 'waitTime', e.target.value)}
                                         />
                                     </TableCell>
+                                    {isSerial
+                                        ? serialItems.map(c => (
+                                              <TableCell key={c.field}>
+                                                  <TextField
+                                                      select
+                                                      variant="standard"
+                                                      size="small"
+                                                      slotProps={{ select: { native: true } }}
+                                                      value={entry[c.field] ?? ''}
+                                                      onChange={e => setField(id, c.field, e.target.value)}
+                                                  >
+                                                      <option value="">
+                                                          {`${I18n.t('global')} (${globalSerial[c.field]})`}
+                                                      </option>
+                                                      {c.options.map(o => (
+                                                          <option
+                                                              key={o.value}
+                                                              value={o.value}
+                                                          >
+                                                              {o.label as string}
+                                                          </option>
+                                                      ))}
+                                                  </TextField>
+                                              </TableCell>
+                                          ))
+                                        : null}
                                 </TableRow>
                             );
                         })}

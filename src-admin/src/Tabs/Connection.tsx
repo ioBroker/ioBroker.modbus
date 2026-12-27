@@ -374,6 +374,7 @@ export default function Connection(props: ConnectionProps): React.JSX.Element {
             />
             {!isSlave && multiDeviceId ? (
                 <DeviceTimeoutTable
+                    connection={schema}
                     native={props.native}
                     onChange={props.changeNative}
                 />
