@@ -1,20 +1,9 @@
 import React from 'react';
 
-import {
-    Alert,
-    Box,
-    MenuItem,
-    Select,
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableRow,
-    TextField,
-    Typography,
-} from '@mui/material';
+import { Alert, Box, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography } from '@mui/material';
 
 import { I18n } from '@iobroker/gui-components';
+import type { ConfigItemPanel, ConfigItemSelect } from '@iobroker/json-config';
 import type { Modbus } from '@iobroker/modbus';
 
 /** Per-device settings entry. The serial fields apply only to a serial master (per-device serial transport). */
@@ -29,13 +18,7 @@ interface DeviceEntry {
 
 type SerialField = 'baudRate' | 'parity' | 'dataBits' | 'stopBits';
 
-/** Choices of the serial fields; the empty choice means: the global setting */
-const SERIAL_CHOICES: { field: SerialField; label: string; options: (string | number)[] }[] = [
-    { field: 'baudRate', label: 'Baud rate', options: [1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200] },
-    { field: 'parity', label: 'Parity', options: ['none', 'even', 'odd', 'mark', 'space'] },
-    { field: 'dataBits', label: 'Data bits', options: [5, 6, 7, 8] },
-    { field: 'stopBits', label: 'Stop bits', options: [1, 2] },
-];
+const SERIAL_FIELDS: SerialField[] = ['baudRate', 'dataBits', 'stopBits', 'parity'];
 
 /**
  * `deviceTimeouts` is stored at the top level of the native config (sibling to the register
@@ -47,6 +30,8 @@ type ConfigWithTimeouts = Modbus.ModbusAdapterConfig & { deviceTimeouts?: { [dev
 interface DeviceTimeoutTableProps {
     native: Modbus.ModbusAdapterConfig;
     onChange: (native: Modbus.ModbusAdapterConfig) => void;
+    /** The connection settings: the serial fields offer the same options as there */
+    connection: ConfigItemPanel;
 }
 
 /** Collect all distinct device IDs actually used across the four register tables. */
@@ -85,6 +70,7 @@ export default function DeviceTimeoutTable(props: DeviceTimeoutTableProps): Reac
     const globalWaitTimePlaceholder = `${isNaN(globalWaitTime) ? 50 : globalWaitTime}`;
 
     const isSerial = props.native.params?.type === 'serial';
+    const serialItems = SERIAL_FIELDS.map(field => ({ ...(props.connection.items[field] as ConfigItemSelect), field }));
     const globalSerial: Record<SerialField, string> = {
         baudRate: `${props.native.params?.baudRate ?? 9600}`,
         parity: `${props.native.params?.parity || 'none'}`,
@@ -92,11 +78,20 @@ export default function DeviceTimeoutTable(props: DeviceTimeoutTableProps): Reac
         stopBits: `${props.native.params?.stopBits ?? 1}`,
     };
 
-    const updateEntry = (id: number, change: (entry: DeviceEntry) => void): void => {
+    const setField = (id: number, field: keyof DeviceEntry, value: string): void => {
         const native: ConfigWithTimeouts = JSON.parse(JSON.stringify(props.native));
         const timeouts = { ...(native.deviceTimeouts || {}) };
         const entry: DeviceEntry = { ...(timeouts[`${id}`] || {}) };
-        change(entry);
+        const num = field === 'stopBits' ? parseFloat(value) : parseInt(value, 10);
+        // timeout must be > 0; waitTime may be 0 (no wait). Empty/invalid removes the field.
+        const min = field === 'timeout' ? 1 : 0;
+        if (field === 'parity') {
+            entry.parity = value || undefined;
+        } else if (value === '' || isNaN(num) || num < min) {
+            delete entry[field];
+        } else {
+            entry[field] = num;
+        }
         if (Object.values(entry).every(v => v === undefined)) {
             delete timeouts[`${id}`];
         } else {
@@ -105,29 +100,6 @@ export default function DeviceTimeoutTable(props: DeviceTimeoutTableProps): Reac
         native.deviceTimeouts = timeouts;
         props.onChange(native);
     };
-
-    const setField = (id: number, field: 'timeout' | 'waitTime', value: string): void =>
-        updateEntry(id, entry => {
-            const num = parseInt(value, 10);
-            // timeout must be > 0; waitTime may be 0 (no wait). Empty/invalid removes the field.
-            const min = field === 'timeout' ? 1 : 0;
-            if (value === '' || isNaN(num) || num < min) {
-                delete entry[field];
-            } else {
-                entry[field] = num;
-            }
-        });
-
-    const setSerialField = (id: number, field: SerialField, value: string): void =>
-        updateEntry(id, entry => {
-            if (value === '') {
-                delete entry[field];
-            } else if (field === 'parity') {
-                entry.parity = value;
-            } else {
-                entry[field] = Number(value);
-            }
-        });
 
     return (
         <Box sx={{ mt: 2, mb: 2 }}>
@@ -166,7 +138,7 @@ export default function DeviceTimeoutTable(props: DeviceTimeoutTableProps): Reac
                             <TableCell>{I18n.t('Timeout (ms)')}</TableCell>
                             <TableCell>{I18n.t('Wait time (ms)')}</TableCell>
                             {isSerial
-                                ? SERIAL_CHOICES.map(c => <TableCell key={c.field}>{I18n.t(c.label)}</TableCell>)
+                                ? serialItems.map(c => <TableCell key={c.field}>{I18n.t(c.label as string)}</TableCell>)
                                 : null}
                         </TableRow>
                     </TableHead>
@@ -199,29 +171,28 @@ export default function DeviceTimeoutTable(props: DeviceTimeoutTableProps): Reac
                                         />
                                     </TableCell>
                                     {isSerial
-                                        ? SERIAL_CHOICES.map(c => (
+                                        ? serialItems.map(c => (
                                               <TableCell key={c.field}>
-                                                  <Select
+                                                  <TextField
+                                                      select
                                                       variant="standard"
                                                       size="small"
-                                                      displayEmpty
-                                                      value={entry[c.field] === undefined ? '' : `${entry[c.field]}`}
-                                                      onChange={e => setSerialField(id, c.field, e.target.value)}
+                                                      slotProps={{ select: { native: true } }}
+                                                      value={entry[c.field] ?? ''}
+                                                      onChange={e => setField(id, c.field, e.target.value)}
                                                   >
-                                                      <MenuItem value="">
-                                                          <em>
-                                                              {I18n.t('global')} ({globalSerial[c.field]})
-                                                          </em>
-                                                      </MenuItem>
+                                                      <option value="">
+                                                          {`${I18n.t('global')} (${globalSerial[c.field]})`}
+                                                      </option>
                                                       {c.options.map(o => (
-                                                          <MenuItem
-                                                              key={o}
-                                                              value={`${o}`}
+                                                          <option
+                                                              key={o.value}
+                                                              value={o.value}
                                                           >
-                                                              {o}
-                                                          </MenuItem>
+                                                              {o.label as string}
+                                                          </option>
                                                       ))}
-                                                  </Select>
+                                                  </TextField>
                                               </TableCell>
                                           ))
                                         : null}
