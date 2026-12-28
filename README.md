@@ -474,6 +474,9 @@ There are some programs in folder `test` to test the TCP communication:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds, without a connection to a device before that. The serial port can be different on both hosts
+
 ### 9.8.0 (2026-12-19)
 * (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
 * (@GermanBluefox, @Schimi1983) A device that does not answer is shown (@iobroker/modbus issue #45): any answer counts, also an exception, but not a timeout or the exceptions 0x0A/0x0B of a gateway whose device is off. With multiple device IDs every device gets the state `info.devices.<id>.connected`. `info.connection` is `false` only if no device answered in the poll cycle, also for a single device behind a gateway that is off. One warning when a device stops answering, one info when it answers again

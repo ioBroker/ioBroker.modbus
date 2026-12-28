@@ -140,6 +140,16 @@
     "extIcon": "https://raw.githubusercontent.com/ioBroker/ioBroker.modbus/master/admin/modbus.png",
     "readme": "https://github.com/ioBroker/ioBroker.modbus/blob/master/README.md",
     "type": "protocols",
+    "redundancy": {
+      "supportedModes": [
+        "cold",
+        "warm"
+      ],
+      "mode": "warm",
+      "hostSpecific": [
+        "params.comName"
+      ]
+    },
     "plugins": {
       "sentry": {
         "dsn": "https://0c7b6d766435448cbf4908f615efe683@sentry.iobroker.net/84"

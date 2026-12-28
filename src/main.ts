@@ -49,6 +49,9 @@ export class ModbusAdapter extends ModbusTemplate {
     public constructor(options: Partial<AdapterOptions> = {}) {
         super('modbus', options, {
             onBeforeReady: async (): Promise<void> => {
+                // On the slave of a redundant pair everything is loaded, but it connects when its host is the master:
+                // many devices only accept one connection
+                await (this as { redundancy?: { whenActive?: () => Promise<void> } }).redundancy?.whenActive?.();
                 // Backwards compatibility
                 if (
                     (!this.config.params.host && this.config.params.bind) ||
