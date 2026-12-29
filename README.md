@@ -484,6 +484,7 @@ There are some programs in folder `test` to test the TCP communication:
 * (@Schimi1983) A write the device rejects no longer closes the connection
 * (@Schimi1983) Serial: the polling goes on after a device detection without an answer, and the slave answers requests that arrive in several pieces
 * (@GermanBluefox) Updated `@iobroker/modbus` to 7.16.0
+* (@GermanBluefox) Updated packages
 
 ### 9.8.1 (2026-12-29)
 * (@GermanBluefox) Sentry no longer sends a session on every page load of the settings, only errors are reported

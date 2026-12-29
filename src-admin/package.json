@@ -4,20 +4,20 @@
     "private": true,
     "type": "module",
     "dependencies": {
-        "@iobroker/gui-components": "^10.8.4",
-        "@iobroker/json-config": "^10.1.27",
+        "@iobroker/gui-components": "^10.8.5",
+        "@iobroker/json-config": "^10.1.28",
         "@mui/icons-material": "^9.6.0",
         "@mui/material": "^9.6.0",
-        "@types/react": "^19.3.3",
+        "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
-        "@vitejs/plugin-react": "^6.3.1",
+        "@vitejs/plugin-react": "^6.4.0",
         "ace-builds": "^1.45.2",
         "react": "^19.3.1",
         "react-ace": "^15.0.0",
         "react-dom": "^19.3.1",
         "react-icons": "^5.7.0",
         "tsv-json": "^2.0.0",
-        "vite": "^8.4.1"
+        "vite": "^8.4.6"
     },
     "scripts": {
         "lint": "eslint -c eslint.config.mjs",
