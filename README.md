@@ -461,6 +461,8 @@ One can then swap bytes and/or words to analyze what potential endianness issues
 ## Export / Import of registers
 With export / import functionality, you can convert all register data (only of one type) to a TSV (Tab-separated values) file and back to easily copy data from one device to another or to edit register in Excel.
 
+The columns are found by their names, so exports of older versions work too: columns that were added later get their default value.
+
 You can share your schemas with other users in [modbus-templates,](https://github.com/ioBroker/modbus-templates) or you can find some register schemas there.
 
 ## Test
@@ -474,6 +476,9 @@ There are some programs in folder `test` to test the TCP communication:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@Schimi1983) TSV/CSV import of the registers: the columns are found by their names and not by their positions. Exports of older versions can be imported again: they do not have the columns that were added later (FC in 9.6.0, sanitization in 8.1.0)
+
 ### 9.8.1 (2026-12-29)
 * (@GermanBluefox) Sentry no longer sends a session on every page load of the settings, only errors are reported
 

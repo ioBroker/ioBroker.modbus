@@ -22,6 +22,7 @@ import {
 import { Clear as ClearIcon, Save as SaveIcon, FileDownload as FileDownloadIcon } from '@mui/icons-material';
 
 import { I18n, IconCopyToClipboard, IconResult, IconUpload, type ThemeType, Utils } from '@iobroker/gui-components';
+import { findTsvColumns } from './tsvColumns';
 import type { RegisterField } from '../types';
 import type { Modbus } from '@iobroker/modbus';
 
@@ -183,16 +184,26 @@ function parse(
     const allRows: (string | boolean)[][] =
         format === 'csv' ? csvToRows(text) : tsv2json(text.endsWith('\n') ? text : `${text}\n`);
     const header = allRows.shift();
-    if (header) {
-        for (let index = 0; index < fields.length; index++) {
-            if (fields[index].name !== header[index]) {
-                errors.push(
-                    <>
-                        No field <i>{fields[index].name}</i> in position <i>{index + 1}</i>!
-                    </>,
-                );
-            }
-        }
+    if (!header) {
+        return { data: [], errors };
+    }
+    const { positions, missing, unknown } = findTsvColumns(fields, header);
+    missing.forEach(name =>
+        errors.push(
+            <>
+                Column <i>{name}</i> is missing!
+            </>,
+        ),
+    );
+    unknown.forEach(({ name, position }) =>
+        errors.push(
+            <>
+                Unknown column <i>{name}</i> in position <i>{position + 1}</i>!
+            </>,
+        ),
+    );
+    if (errors.length) {
+        return { data: [], errors };
     }
 
     // Skip completely empty rows (e.g. a trailing newline)
@@ -201,7 +212,8 @@ function parse(
     const data = dataRows.map((itemValues, itemIndex) => {
         const item = {} as Modbus.Register;
         for (let index = 0; index < fields.length; index++) {
-            let value: string | boolean = itemValues[index];
+            // undefined if the file does not have this column: the default is used
+            let value: string | boolean = itemValues[positions[index]];
             if (typeof value !== 'boolean') {
                 value = selectDefault(fields[index], value);
             }
