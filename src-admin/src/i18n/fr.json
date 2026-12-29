@@ -64,7 +64,7 @@
     "Length": "Longueur",
     "Listen on all IPs": "Écouter sur toutes les IP",
     "Load Symbols": "Charger des symboles",
-    "Master": "Maîtriser",
+    "Master": "Maître",
     "Max read request length": "Max longueur de la requête de lecture (float)",
     "Max read request length (booleans)": "Max longueur de la requête de lecture (booleans)",
     "Modbus device ID of the slave or default device ID for master mode": "ID de périphérique Modbus de l'esclave ou ID de périphérique par défaut pour le mode maître",

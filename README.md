@@ -489,7 +489,7 @@ There are some programs in folder `test` to test the TCP communication:
 -->
 ### **WORK IN PROGRESS**
 * (@GermanBluefox) New option "Ignore requests for other device IDs" for the TCP slave and the proxy: requests for device IDs that are not configured get no answer (issue #260)
-* (@GermanBluefox) Added missing translations in the settings
+* (@GermanBluefox) Added missing translations in the settings and corrected wrong ones
 
 ### 9.9.0 (2026-12-29)
 * (@Schimi1983) TSV/CSV import of the registers: the columns are found by their names and not by their positions. Exports of older versions can be imported again: they do not have the columns that were added later (FC in 9.6.0, sanitization in 8.1.0)
