@@ -264,5 +264,16 @@
     "Function code for writes": "Código de função para escrita (Padrão: como nas configurações)",
     "Default": "Padrão",
     "Try the other function code if a write fails": "Tentar o outro código de função se uma escrita falhar",
-    "writeFcFallback_help": "Se a escrita de um holding register exceder o tempo limite ou o dispositivo responder ILLEGAL FUNCTION, ela é enviada mais uma vez com o outro código de função (FC6 ou FC16). Se funcionar, o registrador é escrito com ele até a reinicialização; o log indica qual FC definir para o registrador. Não para registradores que disparam uma ação: eles podem receber o valor duas vezes."
+    "writeFcFallback_help": "Se a escrita de um holding register exceder o tempo limite ou o dispositivo responder ILLEGAL FUNCTION, ela é enviada mais uma vez com o outro código de função (FC6 ou FC16). Se funcionar, o registrador é escrito com ele até a reinicialização; o log indica qual FC definir para o registrador. Não para registradores que disparam uma ação: eles podem receber o valor duas vezes.",
+    "Mode": "Modo",
+    "Bind address": "Endereço de bind",
+    "UDP (Master)": "UDP (somente Master)",
+    "Parity none": "nenhuma",
+    "Parity even": "par",
+    "Parity mark": "mark (sempre 1)",
+    "Parity odd": "ímpar",
+    "Parity space": "space (sempre 0)",
+    "Value": "Valor",
+    "Loading...": "Carregando...",
+    "Unknown tab": "Aba desconhecida"
 }

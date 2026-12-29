@@ -218,26 +218,25 @@ const schema: ConfigItemPanel = {
             options: [
                 {
                     value: 'none',
-                    label: 'none',
+                    label: 'Parity none',
                 },
                 {
                     value: 'even',
-                    label: 'even',
+                    label: 'Parity even',
                 },
                 {
                     value: 'mark',
-                    label: 'mark',
+                    label: 'Parity mark',
                 },
                 {
                     value: 'odd',
-                    label: 'odd',
+                    label: 'Parity odd',
                 },
                 {
                     value: 'space',
-                    label: 'space',
+                    label: 'Parity space',
                 },
             ],
-            noTranslation: true,
             xs: 12,
             sm: 6,
             lg: 2,

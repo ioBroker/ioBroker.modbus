@@ -264,5 +264,16 @@
     "Function code for writes": "Kod funkcji do zapisu (Domyślnie: jak w ustawieniach)",
     "Default": "Domyślnie",
     "Try the other function code if a write fails": "Spróbuj innego kodu funkcji, jeśli zapis się nie powiedzie",
-    "writeFcFallback_help": "Jeśli zapis rejestru holding przekroczy limit czasu lub urządzenie odpowie ILLEGAL FUNCTION, zostanie wysłany jeszcze raz z innym kodem funkcji (FC6 lub FC16). Jeśli to zadziała, rejestr będzie zapisywany tym kodem do ponownego uruchomienia; w logu podano, jaki FC ustawić dla rejestru. Nie dla rejestrów, które wyzwalają akcję: mogą otrzymać wartość dwukrotnie."
+    "writeFcFallback_help": "Jeśli zapis rejestru holding przekroczy limit czasu lub urządzenie odpowie ILLEGAL FUNCTION, zostanie wysłany jeszcze raz z innym kodem funkcji (FC6 lub FC16). Jeśli to zadziała, rejestr będzie zapisywany tym kodem do ponownego uruchomienia; w logu podano, jaki FC ustawić dla rejestru. Nie dla rejestrów, które wyzwalają akcję: mogą otrzymać wartość dwukrotnie.",
+    "Mode": "Tryb",
+    "Bind address": "Adres bind",
+    "UDP (Master)": "UDP (tylko Master)",
+    "Parity none": "brak",
+    "Parity even": "parzysta",
+    "Parity mark": "mark (zawsze 1)",
+    "Parity odd": "nieparzysta",
+    "Parity space": "space (zawsze 0)",
+    "Value": "Wartość",
+    "Loading...": "Ładowanie...",
+    "Unknown tab": "Nieznana karta"
 }

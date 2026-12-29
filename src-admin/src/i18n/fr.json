@@ -264,5 +264,16 @@
     "Function code for writes": "Code fonction pour l'écriture (Par défaut : comme dans les paramètres)",
     "Default": "Par défaut",
     "Try the other function code if a write fails": "Essayer l'autre code fonction si une écriture échoue",
-    "writeFcFallback_help": "Si l'écriture d'un holding register expire ou si l'appareil répond ILLEGAL FUNCTION, elle est renvoyée une fois avec l'autre code fonction (FC6 ou FC16). Si cela fonctionne, le registre est écrit avec celui-ci jusqu'au redémarrage ; le journal indique quel FC définir pour le registre. Pas pour les registres qui déclenchent une action : ils peuvent recevoir la valeur deux fois."
+    "writeFcFallback_help": "Si l'écriture d'un holding register expire ou si l'appareil répond ILLEGAL FUNCTION, elle est renvoyée une fois avec l'autre code fonction (FC6 ou FC16). Si cela fonctionne, le registre est écrit avec celui-ci jusqu'au redémarrage ; le journal indique quel FC définir pour le registre. Pas pour les registres qui déclenchent une action : ils peuvent recevoir la valeur deux fois.",
+    "Mode": "Mode",
+    "Bind address": "Adresse de liaison",
+    "UDP (Master)": "UDP (uniquement maître)",
+    "Parity none": "aucune",
+    "Parity even": "paire",
+    "Parity mark": "mark (toujours 1)",
+    "Parity odd": "impaire",
+    "Parity space": "space (toujours 0)",
+    "Value": "Valeur",
+    "Loading...": "Chargement...",
+    "Unknown tab": "Onglet inconnu"
 }

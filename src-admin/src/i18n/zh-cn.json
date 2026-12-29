@@ -264,5 +264,16 @@
     "Function code for writes": "写入功能码（默认：按设置）",
     "Default": "默认",
     "Try the other function code if a write fails": "写入失败时尝试另一个功能码",
-    "writeFcFallback_help": "如果写入保持寄存器超时或设备回复 ILLEGAL FUNCTION，将使用另一个功能码（FC6 或 FC16）再发送一次。如果成功，该寄存器在重启前都使用该功能码写入；日志会说明应为该寄存器设置哪个 FC。不适用于会触发动作的寄存器：它们可能会收到两次该值。"
+    "writeFcFallback_help": "如果写入保持寄存器超时或设备回复 ILLEGAL FUNCTION，将使用另一个功能码（FC6 或 FC16）再发送一次。如果成功，该寄存器在重启前都使用该功能码写入；日志会说明应为该寄存器设置哪个 FC。不适用于会触发动作的寄存器：它们可能会收到两次该值。",
+    "Mode": "模式",
+    "Bind address": "绑定地址",
+    "UDP (Master)": "UDP（仅限主站）",
+    "Parity none": "无",
+    "Parity even": "偶校验",
+    "Parity mark": "mark（始终为 1）",
+    "Parity odd": "奇校验",
+    "Parity space": "space（始终为 0）",
+    "Value": "值",
+    "Loading...": "正在加载...",
+    "Unknown tab": "未知标签页"
 }
