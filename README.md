@@ -478,6 +478,12 @@ There are some programs in folder `test` to test the TCP communication:
 -->
 ### **WORK IN PROGRESS**
 * (@Schimi1983) TSV/CSV import of the registers: the columns are found by their names and not by their positions. Exports of older versions can be imported again: they do not have the columns that were added later (FC in 9.6.0, sanitization in 8.1.0)
+* (@Schimi1983) A value without a number (`null`, an empty text) is no longer written as 0: it is reported in the log and nothing is sent. `true` and `false` are written as 1 and 0
+* (@Schimi1983) A text that is longer than its registers no longer overwrites the registers behind it
+* (@Schimi1983, @GermanBluefox) The cyclic write no longer undoes a write that was not read back yet
+* (@Schimi1983) A write the device rejects no longer closes the connection
+* (@Schimi1983) Serial: the polling goes on after a device detection without an answer, and the slave answers requests that arrive in several pieces
+* (@GermanBluefox) Updated `@iobroker/modbus` to 7.16.0
 
 ### 9.8.1 (2026-12-29)
 * (@GermanBluefox) Sentry no longer sends a session on every page load of the settings, only errors are reported
