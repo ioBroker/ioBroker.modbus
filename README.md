@@ -487,7 +487,7 @@ There are some programs in folder `test` to test the TCP communication:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 9.10.0 (2026-12-29)
 * (@GermanBluefox) New option "Ignore requests for other device IDs" for the TCP slave and the proxy: requests for device IDs that are not configured get no answer (issue #260)
 * (@GermanBluefox) Added missing translations in the settings and corrected wrong ones
 
@@ -519,13 +519,6 @@ There are some programs in folder `test` to test the TCP communication:
 * (@GermanBluefox) New data types "Double (Big Endian Word Swap)" (`doublesw`, the four registers in reverse order) and "Double (Big Endian Byte Swap)" (`doublesb`, the bytes of each register swapped) (issue #351)
 * (@GermanBluefox) Data types in the README: the byte swap types (`uint32sb`, `int32sb`, `floatsb`) swap the bytes inside each register (`BBAADDCC`)
 * (@GermanBluefox) Updated `@iobroker/modbus` to 7.14.0
-
-### 9.6.0 (2026-12-05)
-* (@GermanBluefox) Function code for writes per holding register: column "FC" (expert mode) with "FC6" or "FC16", for devices that take only one of them for some registers (issue #811)
-* (@GermanBluefox) New option "Try the other function code if a write fails": a write that times out or is answered with ILLEGAL FUNCTION is sent once more with the other function code, which is then kept for the register until the restart (issue #811)
-* (@GermanBluefox) "Do not use multiple registers": a value longer than one register is written completely. Only its first register was written
-* (@Schimi1983) "Write interval" is kept between all writes. A write that came after the others were done was sent at once, and one that came while another write was on the way was sent at the same time
-* (@GermanBluefox) Updated `@iobroker/modbus` to 7.13.0
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
