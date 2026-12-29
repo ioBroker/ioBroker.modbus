@@ -476,7 +476,7 @@ There are some programs in folder `test` to test the TCP communication:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 9.9.0 (2026-12-29)
 * (@Schimi1983) TSV/CSV import of the registers: the columns are found by their names and not by their positions. Exports of older versions can be imported again: they do not have the columns that were added later (FC in 9.6.0, sanitization in 8.1.0)
 * (@Schimi1983) A value without a number (`null`, an empty text) is no longer written as 0: it is reported in the log and nothing is sent. `true` and `false` are written as 1 and 0
 * (@Schimi1983) A text that is longer than its registers no longer overwrites the registers behind it
@@ -511,11 +511,6 @@ There are some programs in folder `test` to test the TCP communication:
 * (@GermanBluefox) "Do not use multiple registers": a value longer than one register is written completely. Only its first register was written
 * (@Schimi1983) "Write interval" is kept between all writes. A write that came after the others were done was sent at once, and one that came while another write was on the way was sent at the same time
 * (@GermanBluefox) Updated `@iobroker/modbus` to 7.13.0
-
-### 9.5.2 (2026-12-05)
-* (@Schimi1983) Device ID 0 is kept: it was changed to 1 when the configuration was saved, and the instance setting allows 0 to 255 now (issue #326)
-* (@Schimi1983, @GermanBluefox) Updated `@iobroker/modbus` to 7.12.2: "Max address gap to combine" splits the read blocks also before a long register (e.g. a string). The gap was bridged, the block read registers that are not configured, and a device that does not have them rejected the whole block ("Illegal data address", issues #502, #581)
-* (@GermanBluefox) Updated dependencies
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
