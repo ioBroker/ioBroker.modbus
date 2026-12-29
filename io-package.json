@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "modbus",
-    "version": "9.8.0",
+    "version": "9.8.1",
     "news": {
+      "9.8.1": {
+        "en": "Sentry no longer sends a session on every page load of the settings, only errors are reported",
+        "de": "Sentry sendet nicht mehr bei jedem Laden der Einstellungen eine Sitzung, es werden nur noch Fehler gemeldet",
+        "ru": "Sentry больше не отправляет сессию при каждой загрузке страницы настроек, сообщается только об ошибках",
+        "pt": "O Sentry já não envia uma sessão a cada carregamento da página de configurações, apenas os erros são comunicados",
+        "nl": "Sentry stuurt niet meer bij elke keer laden van de instellingen een sessie, alleen fouten worden gemeld",
+        "fr": "Sentry n'envoie plus de session à chaque chargement de la page des paramètres, seules les erreurs sont signalées",
+        "it": "Sentry non invia più una sessione a ogni caricamento della pagina delle impostazioni, vengono segnalati solo gli errori",
+        "es": "Sentry ya no envía una sesión en cada carga de la página de configuración, solo se notifican los errores",
+        "pl": "Sentry nie wysyła już sesji przy każdym wczytaniu strony ustawień, zgłaszane są tylko błędy",
+        "uk": "Sentry більше не надсилає сесію під час кожного завантаження сторінки налаштувань, повідомляється лише про помилки",
+        "zh-cn": "Sentry 不再在每次加载设置页面时发送会话，仅报告错误"
+      },
       "9.8.0": {
         "en": "The selected tab in the settings is visible again with the modern light theme of admin\nA device that does not answer is shown (@iobroker/modbus issue #45): any answer counts, also an exception, but not a timeout or the exceptions 0x0A/0x0B of a gateway whose device is off. With multiple device IDs every device gets the state `info.devices.<id>.connected`. `info.connection` is `false` only if no device answered in the poll cycle, also for a single device behind a gateway that is off. One warning when a device stops answering, one info when it answers again\nRTU (serial and RTU over TCP): an exception of the device (e.g. \"Illegal data address\") is reported at once and not after the read timeout\nWith the log level `silly` every Modbus frame is logged with what it means and the raw bytes, for all connection types, master and slave\nUpdated `@iobroker/modbus` to 7.15.0",
         "de": "Der gewählte Tab in den Einstellungen ist wieder sichtbar im Modern Light-Design von admin\nEin Gerät, das nicht antwortet, wird angezeigt (@iobroker /modbus issue #45): Jede Antwort zählt, auch eine Ausnahme, aber kein Timeout oder 0x0A/0X0B eines Gateways mit ausgeschaltetem Gerät. Bei mehreren Geräte-IDs erhält jedes Gerät den Status `info.devices. <id>.verbunden`. `info.connection` ist nur dann `false`, wenn kein Gerät im Abfragezyklus geantwortet hat, auch für ein Gerät aus. Eine Warnung, wenn ein Gerät nicht mehr reagiert, eine Info\nRTU (seriell und RTU über TCP): Eine Geräteausnahme (z. B. „Illegal data address“) wird sofort gemeldet und nicht nach dem Lese-Timeout\nBeim Log-Level `silly` wird jeder Modbus-Frame mit seiner Bedeutung und den Rohbytes geloggt, für Master und Slave\n@iobroker /modbus `auf 7.15.0 aktualisiert",
@@ -80,19 +93,6 @@
         "pl": "Ustawienia ponownych prób odczytu i zapisu po przekroczeniu czasu lub utracie połączenia\nZaktualizowano `@iobroker /modbus` do 7.12.0: oczekujące żądania są odrzucane natychmiast po zamknięciu połączenia; ponowne próby odczytu i zapisu\nBiblioteka szablonów: pliki oznaczone jako opcjonalne w szablonie (np. rejestry nowszego oprogramowania układowego) nie są wstępnie wybrane",
         "uk": "Налаштування повторних спроб читання та запису після тайм-ауту або втрати зв'язку\nОновлено `@iobroker /modbus` до 7.12.0: відкладені запити відхиляються одразу при закритті з'єднання; повторні спроби читання та запису\nБібліотека шаблонів: файли, позначені як необов'язкові в шаблоні (наприклад, регістри новішої прошивки), не вибрані попередньо",
         "zh-cn": "超时或连接断开后重试读写的设置\n将 '@iobroker /modbus `更新到 7.12.0：连接关闭时待处理的请求会立即被拒绝；读取和写入重试\n模板库：未预先选择模板中标记为可选的文件（例如较新固件的寄存器）"
-      },
-      "9.4.0": {
-        "en": "Template library: a template with only one register file shows it checked and disabled\nUpdated `@iobroker/modbus` to 7.11.0\nDevice detection: each read waits at most 2 seconds, and a device that does not answer a read no longer closes the connection",
-        "de": "Vorlagenbibliothek: Eine Vorlage mit nur einer Registerdatei ist geprüft und deaktiviert\n@iobroker /modbus `auf 7.11.0 aktualisiert\nGeräteerkennung: Jeder Lesevorgang wartet maximal 2 Sekunden, und ein Gerät, das ihn nicht beantwortet",
-        "ru": "Библиотека шаблонов: шаблон, содержащий только один регистровый файл, показывает, что он отмечен и отключен\nОбновлено «@iobroker /modbus» до версии 7.11.0\nОбнаружение устройства: каждое чтение занимает не более 2 секунд, а устройство, которое не отвечает на сообщение, больше не закрывает соединение",
-        "pt": "Biblioteca de modelos: um modelo com apenas um registro o mostra marcado e desativado\nAtualizou `@iobroker /modbus` à 7.11.0\nDetecção de dispositivo: cada leitura espera no máximo 2 segundos e quem não lê não fecha mais a conexão",
-        "nl": "Sjabloonbibliotheek: een sjabloon met slechts één registerbestand toont aan dat het is aangevinkt en uitgeschakeld\n`@iobroker /modbus` bijgewerkt naar 7.11.0\nApparaatdetectie: elke meting wacht maximaal 2 seconden, en een apparaat dat een uitlezing niet beantwoordt, verbreekt niet langer de verbinding",
-        "fr": "Bibliothèque de modèles : un modèle avec un seul fichier de registre indique qu'il est coché\nMise à jour de @iobroker /modbus en 7.11.0\nDétection des appareils : chaque lecture attend au plus 2 secondes, et un appareil qui ne répond pas ne ferme plus la connexion",
-        "it": "Libreria modelli: un modello con un solo registro lo mostra selezionato e disabilitato\n`@iobroker /modbus` aggiornato a 7.11.0\nRilevamento dispositivo: ogni lettura attende al massimo 2 secondi e un dispositivo che non risponde non chiude più",
-        "es": "Biblioteca de plantillas: una plantilla con un solo archivo de registro lo muestra marcado y desactivado\nActuó @iobroker /modbus a 7.11.0\nDetección de dispositivos: cada lectura espera como máximo 2 segundos y el que no responde a una lectura ya no cierra la conexión",
-        "pl": "Biblioteka szablonów: szablon zawierający tylko jeden plik rejestru pokazuje, że jest zaznaczony i wyłączony\nZaktualizowano `@iobroker /modbus` do 7.11.0\nWykrywanie urządzenia: każdy odczyt czeka najwyżej 2 sekundy, a urządzenie, które nie odpowiada odczytu, nie zamyka już połączenia",
-        "uk": "Бібліотека шаблонів: шаблон з лише одним файлом реєстру показує його перевірено та вимкнено\nОновлено `@iobroker /modbus` до 7.11.0\nВиявлення пристрою: кожне зчитування чекає максимум 2 секунди, а пристрій, який не відповідає на читання, більше не закриває з'єднання",
-        "zh-cn": "模板库：只有一个注册文件的模板显示它已选中并已禁用\n将 @iobroker /modbus 更新到 7.11.0\n设备检测：每次读取最多等待 2 秒，不回答读取的设备不再关闭连接"
       }
     },
     "titleLang": {
