@@ -190,6 +190,7 @@
     "Select device by": "Select device by",
     "Serial port": "Serial port",
     "USB device ID": "USB device ID",
+    "Select a port or enter its path, e.g. /dev/serial/by-id/...": "Select a port or enter its path, e.g. /dev/serial/by-id/...",
     "USB device": "USB device",
     "Identified by vendor and product ID, so the OS may reassign the port name": "Identified by vendor and product ID, so the OS may reassign the port name",
     "Serve polled data as TCP slave": "Serve polled data as TCP slave",

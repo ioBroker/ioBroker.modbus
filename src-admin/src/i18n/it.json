@@ -190,6 +190,7 @@
     "Select device by": "Seleziona dispositivo per",
     "Serial port": "Porta seriale",
     "USB device ID": "ID dispositivo USB",
+    "Select a port or enter its path, e.g. /dev/serial/by-id/...": "Seleziona una porta o inserisci il percorso, ad esempio /dev/serial/by-id/...",
     "USB device": "Dispositivo USB",
     "Identified by vendor and product ID, so the OS may reassign the port name": "Identificato tramite ID fornitore e prodotto, così il sistema operativo può riassegnare il nome della porta",
     "Serve polled data as TCP slave": "Fornisci i dati letti come slave TCP",

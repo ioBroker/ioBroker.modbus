@@ -190,6 +190,7 @@
     "Select device by": "Вибрати пристрій за",
     "Serial port": "Послідовний порт",
     "USB device ID": "Ідентифікатор USB-пристрою",
+    "Select a port or enter its path, e.g. /dev/serial/by-id/...": "Виберіть порт або введіть шлях, наприклад /dev/serial/by-id/...",
     "USB device": "USB-пристрій",
     "Identified by vendor and product ID, so the OS may reassign the port name": "Визначається за ідентифікатором виробника та продукту, тож ОС може перепризначити назву порту",
     "Serve polled data as TCP slave": "Надавати опитані дані як TCP Slave",

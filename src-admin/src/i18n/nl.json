@@ -190,6 +190,7 @@
     "Select device by": "Apparaat selecteren op",
     "Serial port": "Seriële poort",
     "USB device ID": "USB-apparaat-ID",
+    "Select a port or enter its path, e.g. /dev/serial/by-id/...": "Selecteer een poort of voer het pad in, bijv. /dev/serial/by-id/...",
     "USB device": "USB-apparaat",
     "Identified by vendor and product ID, so the OS may reassign the port name": "Geïdentificeerd op leveranciers- en product-ID, zodat het besturingssysteem de poortnaam opnieuw kan toewijzen",
     "Serve polled data as TCP slave": "Opgevraagde gegevens als TCP-slave aanbieden",

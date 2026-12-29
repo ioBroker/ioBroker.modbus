@@ -73,16 +73,34 @@ const schema: ConfigItemPanel = {
         },
         comName: {
             newLine: true,
-            type: 'selectSendTo',
+            type: 'autocompleteSendTo',
             label: 'Port',
-            hidden: 'data.type !== "serial" || data.selectBy === "device"',
+            help: 'Select a port or enter its path, e.g. /dev/serial/by-id/...',
+            hidden: '!_alive || data.type !== "serial" || data.selectBy === "device"',
             command: 'listUart',
             data: {},
-            manual: true,
-            noTranslation: true,
+            // A path that is not in the list, e.g. /dev/serial/by-id/... (issue #556)
+            freeSolo: true,
             xs: 12,
             sm: 6,
             lg: 4,
+        },
+        // The same setting while the instance is not running: autocompleteSendTo shows no value then
+        _comNameOffline: {
+            newLine: true,
+            type: 'panel',
+            hidden: '_alive || data.type !== "serial" || data.selectBy === "device"',
+            xs: 12,
+            items: {
+                comName: {
+                    type: 'text',
+                    label: 'Port',
+                    help: 'Select a port or enter its path, e.g. /dev/serial/by-id/...',
+                    xs: 12,
+                    sm: 6,
+                    lg: 4,
+                },
+            },
         },
         comDeviceId: {
             newLine: true,

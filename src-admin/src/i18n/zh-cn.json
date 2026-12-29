@@ -190,6 +190,7 @@
     "Select device by": "设备选择方式",
     "Serial port": "串行端口",
     "USB device ID": "USB 设备 ID",
+    "Select a port or enter its path, e.g. /dev/serial/by-id/...": "选择端口或输入路径，例如 /dev/serial/by-id/...",
     "USB device": "USB 设备",
     "Identified by vendor and product ID, so the OS may reassign the port name": "通过供应商和产品 ID 识别，因此操作系统可以重新分配端口名称",
     "Serve polled data as TCP slave": "将轮询的数据作为 TCP 从站提供",

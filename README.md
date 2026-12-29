@@ -113,7 +113,7 @@ Slave (Server) or Master (Client).
 
 ### Select device by (serial)
 For serial connections you can choose how the device is addressed:
-- **Serial port**: pick a fixed port path (e.g. `COM3` or `/dev/ttyUSB0`).
+- **Serial port**: pick a fixed port path (e.g. `COM3` or `/dev/ttyUSB0`) or enter a path that is not in the list, e.g. `/dev/serial/by-id/...`.
 - **USB device ID**: pick the device by its stable USB identifier (vendor ID / product ID / serial number). The actual port is resolved at start, so the connection keeps working even if the operating system assigns a different port name (e.g. after a reboot or replugging).
 
 ### Use aliases as address
@@ -487,6 +487,9 @@ There are some programs in folder `test` to test the TCP communication:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) The serial port can be entered as text too, e.g. `/dev/serial/by-id/...` (issue #556)
+
 ### 9.10.0 (2026-12-29)
 * (@GermanBluefox) New option "Ignore requests for other device IDs" for the TCP slave and the proxy: requests for device IDs that are not configured get no answer (issue #260)
 * (@GermanBluefox) Added missing translations in the settings and corrected wrong ones
