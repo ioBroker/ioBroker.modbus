@@ -196,6 +196,8 @@
     "Additionally serve the polled data as a Modbus TCP slave": "Dodatkowo udostępniaj odpytywane dane jako slave Modbus TCP",
     "Proxy bind address": "Adres bind proxy",
     "Proxy port": "Port proxy",
+    "Ignore requests for other device IDs": "Ignoruj żądania dla innych identyfikatorów urządzeń",
+    "Requests for device IDs that are not configured here get no answer": "Żądania dla identyfikatorów urządzeń, które nie są tu skonfigurowane, pozostają bez odpowiedzi",
     "Per-device timeouts": "Limity czasu na urządzenie",
     "Device IDs appear here only after they are used in the register tables. Leave a field empty to use the global value.": "Identyfikatory urządzeń pojawiają się tutaj dopiero po ich użyciu w tabelach rejestrów. Pozostaw pole puste, aby użyć wartości globalnej.",
     "Timeout (ms)": "Limit czasu (ms)",

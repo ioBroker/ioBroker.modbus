@@ -340,6 +340,17 @@ const schema: ConfigItemPanel = {
             sm: 6,
             lg: 2,
         },
+        // Only the TCP server knows this option: the slave over TCP and the proxy. In slave mode everything between
+        // the device ID and this field is hidden, so it stands next to the device ID
+        strictUnitId: {
+            type: 'checkbox',
+            label: 'Ignore requests for other device IDs',
+            help: 'Requests for device IDs that are not configured here get no answer',
+            hidden: '(data.slave === "1" || data.slave === 1 || data.slave === true) ? data.type === "serial" : !data.proxy',
+            xs: 12,
+            sm: 6,
+            lg: 6,
+        },
     },
 };
 

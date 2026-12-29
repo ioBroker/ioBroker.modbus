@@ -196,6 +196,8 @@
     "Additionally serve the polled data as a Modbus TCP slave": "Дополнительно предоставлять опрошенные данные как Modbus TCP Slave",
     "Proxy bind address": "Адрес привязки прокси",
     "Proxy port": "Порт прокси",
+    "Ignore requests for other device IDs": "Игнорировать запросы для других ID устройств",
+    "Requests for device IDs that are not configured here get no answer": "Запросы для ID устройств, которые здесь не настроены, остаются без ответа",
     "Per-device timeouts": "Таймауты по устройствам",
     "Device IDs appear here only after they are used in the register tables. Leave a field empty to use the global value.": "Идентификаторы устройств появляются здесь только после их использования в таблицах регистров. Оставьте поле пустым, чтобы использовать глобальное значение.",
     "Timeout (ms)": "Таймаут (мс)",

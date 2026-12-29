@@ -196,6 +196,8 @@
     "Additionally serve the polled data as a Modbus TCP slave": "Additionally serve the polled data as a Modbus TCP slave",
     "Proxy bind address": "Proxy bind address",
     "Proxy port": "Proxy port",
+    "Ignore requests for other device IDs": "Ignore requests for other device IDs",
+    "Requests for device IDs that are not configured here get no answer": "Requests for device IDs that are not configured here get no answer",
     "Per-device timeouts": "Per-device timeouts",
     "Device IDs appear here only after they are used in the register tables. Leave a field empty to use the global value.": "Device IDs appear here only after they are used in the register tables. Leave a field empty to use the global value.",
     "Timeout (ms)": "Timeout (ms)",

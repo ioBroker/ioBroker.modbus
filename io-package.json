@@ -231,6 +231,7 @@
       "proxy": false,
       "proxyBind": "0.0.0.0",
       "proxyPort": 502,
+      "strictUnitId": false,
       "pulseTime": 1000,
       "waitTime": 50,
       "disInputsOffset": 10001,

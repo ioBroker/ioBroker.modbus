@@ -94,6 +94,17 @@ Only for a master. The polled values are offered additionally as a Modbus TCP sl
 A write of another master to this slave is sent to the device. The connection of the other masters is shown in
 `info.connectionSlave`.
 
+### Ignore requests for other device IDs
+Only for a slave over TCP and for "Serve polled data as TCP slave". Normally a request for a device ID that does not
+exist here is answered too: with the data of the only device or, with multiple device IDs, with the exception 0x0B.
+With this option such a request gets no answer.
+Activate it if several slaves share one bus behind a transparent RS485-to-TCP gateway, otherwise ioBroker answers for
+the other devices too.
+
+The slave answers only for its "Device ID" then. With multiple device IDs, all IDs that are used in the register
+tables are answered. The device IDs 0 (broadcast) and 255 are ignored too, unless they are configured: leave the option
+off if a master sends 255 instead of the device ID.
+
 ### Bind address
 Only for a slave: the IP address of the ioBroker host on which the slave listens. `0.0.0.0` = all addresses.
 
@@ -476,6 +487,9 @@ There are some programs in folder `test` to test the TCP communication:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) New option "Ignore requests for other device IDs" for the TCP slave and the proxy: requests for device IDs that are not configured get no answer (issue #260)
+
 ### 9.9.0 (2026-12-29)
 * (@Schimi1983) TSV/CSV import of the registers: the columns are found by their names and not by their positions. Exports of older versions can be imported again: they do not have the columns that were added later (FC in 9.6.0, sanitization in 8.1.0)
 * (@Schimi1983) A value without a number (`null`, an empty text) is no longer written as 0: it is reported in the log and nothing is sent. `true` and `false` are written as 1 and 0
