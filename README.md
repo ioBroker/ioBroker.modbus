@@ -487,6 +487,9 @@ There are some programs in folder `test` to test the TCP communication:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Master with "Keep the connection on a timeout": if no device answered, a device that is back is polled again, also if the first device stays silent
+
 ### 9.11.0 (2026-12-29)
 * (@GermanBluefox) The serial port can be entered as text too, e.g. `/dev/serial/by-id/...` (issue #556)
 
