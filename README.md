@@ -487,6 +487,9 @@ There are some programs in folder `test` to test the TCP communication:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds, without a connection to a device before that. The serial port can be different on both hosts
+
 ### 9.11.1 (2026-12-30)
 * (@GermanBluefox) Master with "Keep the connection on a timeout": if no device answered, a device that is back is polled again, also if the first device stays silent
 
