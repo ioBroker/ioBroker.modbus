@@ -1,4 +1,35 @@
 # Older changes
+## 9.8.0 (2026-12-19)
+* (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
+* (@GermanBluefox, @Schimi1983) A device that does not answer is shown (@iobroker/modbus issue #45): any answer counts, also an exception, but not a timeout or the exceptions 0x0A/0x0B of a gateway whose device is off. With multiple device IDs every device gets the state `info.devices.<id>.connected`. `info.connection` is `false` only if no device answered in the poll cycle, also for a single device behind a gateway that is off. One warning when a device stops answering, one info when it answers again
+* (@GermanBluefox) RTU (serial and RTU over TCP): an exception of the device (e.g. "Illegal data address") is reported at once and not after the read timeout
+* (@LoPromise, @GermanBluefox) With the log level `silly` every Modbus frame is logged with what it means and the raw bytes, for all connection types, master and slave
+* (@GermanBluefox) Updated `@iobroker/modbus` to 7.15.0
+
+## 9.7.0 (2026-12-06)
+* (@Schimi1983) README: quick start, common problems, the settings that were missing (e.g. multiple device IDs, max address gap, serving the data as TCP slave) and how to read single bits. The SSL section describes the certificate selection of the settings
+* (@Schimi1983) Configuration: the role list of each register tab offers the roles that fit (on/off roles for coils and discrete inputs; number and text roles for registers, followed by the on/off roles for single bits). A new first row gets a fitting role instead of "level". A role that is set but not in the list stays visible and can still be imported in the TSV/CSV/JSON dialog
+* (@Schimi1983) A formula of a register is prepared once and not again on every poll, which takes less time per poll. A formula with an error is reported once in the log and not on every poll
+* (@Schimi1983) The states of the adapter itself get official roles: `info.pollTime`, `info.adapterStarts` and the read counters under `readNotify` get the role `value`. `info.adapterStarts` is read-only
+* (@GermanBluefox) New data types "Double (Big Endian Word Swap)" (`doublesw`, the four registers in reverse order) and "Double (Big Endian Byte Swap)" (`doublesb`, the bytes of each register swapped) (issue #351)
+* (@GermanBluefox) Data types in the README: the byte swap types (`uint32sb`, `int32sb`, `floatsb`) swap the bytes inside each register (`BBAADDCC`)
+* (@GermanBluefox) Updated `@iobroker/modbus` to 7.14.0
+
+## 9.6.0 (2026-12-05)
+* (@GermanBluefox) Function code for writes per holding register: column "FC" (expert mode) with "FC6" or "FC16", for devices that take only one of them for some registers (issue #811)
+* (@GermanBluefox) New option "Try the other function code if a write fails": a write that times out or is answered with ILLEGAL FUNCTION is sent once more with the other function code, which is then kept for the register until the restart (issue #811)
+* (@GermanBluefox) "Do not use multiple registers": a value longer than one register is written completely. Only its first register was written
+* (@Schimi1983) "Write interval" is kept between all writes. A write that came after the others were done was sent at once, and one that came while another write was on the way was sent at the same time
+* (@GermanBluefox) Updated `@iobroker/modbus` to 7.13.0
+
+## 9.5.2 (2026-12-05)
+* (@Schimi1983) Device ID 0 is kept: it was changed to 1 when the configuration was saved, and the instance setting allows 0 to 255 now (issue #326)
+* (@Schimi1983, @GermanBluefox) Updated `@iobroker/modbus` to 7.12.2: "Max address gap to combine" splits the read blocks also before a long register (e.g. a string). The gap was bridged, the block read registers that are not configured, and a device that does not have them rejected the whole block ("Illegal data address", issues #502, #581)
+* (@GermanBluefox) Updated dependencies
+
+## 9.5.1 (2026-11-28)
+* (@Schimi1983, @GermanBluefox) Updated `@iobroker/modbus` to 7.12.1: a coil or holding register that is not polled keeps the written value after a write. The state was acknowledged with `null`, and a cyclic write of such a register stopped after the first write
+
 ## 9.5.0 (2026-11-19)
 * (@LoPromise, @GermanBluefox) Settings for retries of reads and writes after a timeout or a lost connection
 * (@GermanBluefox) Updated `@iobroker/modbus` to 7.12.0: pending requests are rejected at once when the connection closes; read and write retries

@@ -73,16 +73,34 @@ const schema: ConfigItemPanel = {
         },
         comName: {
             newLine: true,
-            type: 'selectSendTo',
+            type: 'autocompleteSendTo',
             label: 'Port',
-            hidden: 'data.type !== "serial" || data.selectBy === "device"',
+            help: 'Select a port or enter its path, e.g. /dev/serial/by-id/...',
+            hidden: '!_alive || data.type !== "serial" || data.selectBy === "device"',
             command: 'listUart',
             data: {},
-            manual: true,
-            noTranslation: true,
+            // A path that is not in the list, e.g. /dev/serial/by-id/... (issue #556)
+            freeSolo: true,
             xs: 12,
             sm: 6,
             lg: 4,
+        },
+        // The same setting while the instance is not running: autocompleteSendTo shows no value then
+        _comNameOffline: {
+            newLine: true,
+            type: 'panel',
+            hidden: '_alive || data.type !== "serial" || data.selectBy === "device"',
+            xs: 12,
+            items: {
+                comName: {
+                    type: 'text',
+                    label: 'Port',
+                    help: 'Select a port or enter its path, e.g. /dev/serial/by-id/...',
+                    xs: 12,
+                    sm: 6,
+                    lg: 4,
+                },
+            },
         },
         comDeviceId: {
             newLine: true,
@@ -218,26 +236,25 @@ const schema: ConfigItemPanel = {
             options: [
                 {
                     value: 'none',
-                    label: 'none',
+                    label: 'Parity none',
                 },
                 {
                     value: 'even',
-                    label: 'even',
+                    label: 'Parity even',
                 },
                 {
                     value: 'mark',
-                    label: 'mark',
+                    label: 'Parity mark',
                 },
                 {
                     value: 'odd',
-                    label: 'odd',
+                    label: 'Parity odd',
                 },
                 {
                     value: 'space',
-                    label: 'space',
+                    label: 'Parity space',
                 },
             ],
-            noTranslation: true,
             xs: 12,
             sm: 6,
             lg: 2,
@@ -339,6 +356,17 @@ const schema: ConfigItemPanel = {
             xs: 12,
             sm: 6,
             lg: 2,
+        },
+        // Only the TCP server knows this option: the slave over TCP and the proxy. In slave mode everything between
+        // the device ID and this field is hidden, so it stands next to the device ID
+        strictUnitId: {
+            type: 'checkbox',
+            label: 'Ignore requests for other device IDs',
+            help: 'Requests for device IDs that are not configured here get no answer',
+            hidden: '(data.slave === "1" || data.slave === 1 || data.slave === true) ? data.type === "serial" : !data.proxy',
+            xs: 12,
+            sm: 6,
+            lg: 6,
         },
     },
 };

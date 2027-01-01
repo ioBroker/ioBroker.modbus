@@ -94,6 +94,17 @@ Only for a master. The polled values are offered additionally as a Modbus TCP sl
 A write of another master to this slave is sent to the device. The connection of the other masters is shown in
 `info.connectionSlave`.
 
+### Ignore requests for other device IDs
+Only for a slave over TCP and for "Serve polled data as TCP slave". Normally a request for a device ID that does not
+exist here is answered too: with the data of the only device or, with multiple device IDs, with the exception 0x0B.
+With this option such a request gets no answer.
+Activate it if several slaves share one bus behind a transparent RS485-to-TCP gateway, otherwise ioBroker answers for
+the other devices too.
+
+The slave answers only for its "Device ID" then. With multiple device IDs, all IDs that are used in the register
+tables are answered. The device IDs 0 (broadcast) and 255 are ignored too, unless they are configured: leave the option
+off if a master sends 255 instead of the device ID.
+
 ### Bind address
 Only for a slave: the IP address of the ioBroker host on which the slave listens. `0.0.0.0` = all addresses.
 
@@ -102,7 +113,7 @@ Slave (Server) or Master (Client).
 
 ### Select device by (serial)
 For serial connections you can choose how the device is addressed:
-- **Serial port**: pick a fixed port path (e.g. `COM3` or `/dev/ttyUSB0`).
+- **Serial port**: pick a fixed port path (e.g. `COM3` or `/dev/ttyUSB0`) or enter a path that is not in the list, e.g. `/dev/serial/by-id/...`.
 - **USB device ID**: pick the device by its stable USB identifier (vendor ID / product ID / serial number). The actual port is resolved at start, so the connection keeps working even if the operating system assigns a different port name (e.g. after a reboot or replugging).
 
 ### Use aliases as address
@@ -461,6 +472,8 @@ One can then swap bytes and/or words to analyze what potential endianness issues
 ## Export / Import of registers
 With export / import functionality, you can convert all register data (only of one type) to a TSV (Tab-separated values) file and back to easily copy data from one device to another or to edit register in Excel.
 
+The columns are found by their names, so exports of older versions work too: columns that were added later get their default value.
+
 You can share your schemas with other users in [modbus-templates,](https://github.com/ioBroker/modbus-templates) or you can find some register schemas there.
 
 ## Test
@@ -477,36 +490,28 @@ There are some programs in folder `test` to test the TCP communication:
 ### **WORK IN PROGRESS**
 * (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds, without a connection to a device before that. The serial port can be different on both hosts
 
-### 9.8.0 (2026-12-19)
-* (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
-* (@GermanBluefox, @Schimi1983) A device that does not answer is shown (@iobroker/modbus issue #45): any answer counts, also an exception, but not a timeout or the exceptions 0x0A/0x0B of a gateway whose device is off. With multiple device IDs every device gets the state `info.devices.<id>.connected`. `info.connection` is `false` only if no device answered in the poll cycle, also for a single device behind a gateway that is off. One warning when a device stops answering, one info when it answers again
-* (@GermanBluefox) RTU (serial and RTU over TCP): an exception of the device (e.g. "Illegal data address") is reported at once and not after the read timeout
-* (@LoPromise, @GermanBluefox) With the log level `silly` every Modbus frame is logged with what it means and the raw bytes, for all connection types, master and slave
-* (@GermanBluefox) Updated `@iobroker/modbus` to 7.15.0
+### 9.11.1 (2026-12-30)
+* (@GermanBluefox) Master with "Keep the connection on a timeout": if no device answered, a device that is back is polled again, also if the first device stays silent
 
-### 9.7.0 (2026-12-06)
-* (@Schimi1983) README: quick start, common problems, the settings that were missing (e.g. multiple device IDs, max address gap, serving the data as TCP slave) and how to read single bits. The SSL section describes the certificate selection of the settings
-* (@Schimi1983) Configuration: the role list of each register tab offers the roles that fit (on/off roles for coils and discrete inputs; number and text roles for registers, followed by the on/off roles for single bits). A new first row gets a fitting role instead of "level". A role that is set but not in the list stays visible and can still be imported in the TSV/CSV/JSON dialog
-* (@Schimi1983) A formula of a register is prepared once and not again on every poll, which takes less time per poll. A formula with an error is reported once in the log and not on every poll
-* (@Schimi1983) The states of the adapter itself get official roles: `info.pollTime`, `info.adapterStarts` and the read counters under `readNotify` get the role `value`. `info.adapterStarts` is read-only
-* (@GermanBluefox) New data types "Double (Big Endian Word Swap)" (`doublesw`, the four registers in reverse order) and "Double (Big Endian Byte Swap)" (`doublesb`, the bytes of each register swapped) (issue #351)
-* (@GermanBluefox) Data types in the README: the byte swap types (`uint32sb`, `int32sb`, `floatsb`) swap the bytes inside each register (`BBAADDCC`)
-* (@GermanBluefox) Updated `@iobroker/modbus` to 7.14.0
+### 9.11.0 (2026-12-29)
+* (@GermanBluefox) The serial port can be entered as text too, e.g. `/dev/serial/by-id/...` (issue #556)
 
-### 9.6.0 (2026-12-05)
-* (@GermanBluefox) Function code for writes per holding register: column "FC" (expert mode) with "FC6" or "FC16", for devices that take only one of them for some registers (issue #811)
-* (@GermanBluefox) New option "Try the other function code if a write fails": a write that times out or is answered with ILLEGAL FUNCTION is sent once more with the other function code, which is then kept for the register until the restart (issue #811)
-* (@GermanBluefox) "Do not use multiple registers": a value longer than one register is written completely. Only its first register was written
-* (@Schimi1983) "Write interval" is kept between all writes. A write that came after the others were done was sent at once, and one that came while another write was on the way was sent at the same time
-* (@GermanBluefox) Updated `@iobroker/modbus` to 7.13.0
+### 9.10.0 (2026-12-29)
+* (@GermanBluefox) New option "Ignore requests for other device IDs" for the TCP slave and the proxy: requests for device IDs that are not configured get no answer (issue #260)
+* (@GermanBluefox) Added missing translations in the settings and corrected wrong ones
 
-### 9.5.2 (2026-12-05)
-* (@Schimi1983) Device ID 0 is kept: it was changed to 1 when the configuration was saved, and the instance setting allows 0 to 255 now (issue #326)
-* (@Schimi1983, @GermanBluefox) Updated `@iobroker/modbus` to 7.12.2: "Max address gap to combine" splits the read blocks also before a long register (e.g. a string). The gap was bridged, the block read registers that are not configured, and a device that does not have them rejected the whole block ("Illegal data address", issues #502, #581)
-* (@GermanBluefox) Updated dependencies
+### 9.9.0 (2026-12-29)
+* (@Schimi1983) TSV/CSV import of the registers: the columns are found by their names and not by their positions. Exports of older versions can be imported again: they do not have the columns that were added later (FC in 9.6.0, sanitization in 8.1.0)
+* (@Schimi1983) A value without a number (`null`, an empty text) is no longer written as 0: it is reported in the log and nothing is sent. `true` and `false` are written as 1 and 0
+* (@Schimi1983) A text that is longer than its registers no longer overwrites the registers behind it
+* (@Schimi1983, @GermanBluefox) The cyclic write no longer undoes a write that was not read back yet
+* (@Schimi1983) A write the device rejects no longer closes the connection
+* (@Schimi1983) Serial: the polling goes on after a device detection without an answer, and the slave answers requests that arrive in several pieces
+* (@GermanBluefox) Updated `@iobroker/modbus` to 7.16.0
+* (@GermanBluefox) Updated packages
 
-### 9.5.1 (2026-11-28)
-* (@Schimi1983, @GermanBluefox) Updated `@iobroker/modbus` to 7.12.1: a coil or holding register that is not polled keeps the written value after a write. The state was acknowledged with `null`, and a cyclic write of such a register stopped after the first write
+### 9.8.1 (2026-12-29)
+* (@GermanBluefox) Sentry no longer sends a session on every page load of the settings, only errors are reported
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

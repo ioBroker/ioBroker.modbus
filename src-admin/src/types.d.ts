@@ -14,4 +14,6 @@ export interface RegisterField {
     freeValue?: boolean;
     /** If true, this field belongs to the sanitization group and is toggled separately */
     sanitize?: boolean;
+    /** The column was added later: exports of older versions do not have it and can be imported without it */
+    optional?: boolean;
 }
