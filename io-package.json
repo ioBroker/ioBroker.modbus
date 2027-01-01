@@ -147,7 +147,8 @@
       ],
       "mode": "warm",
       "hostSpecific": [
-        "params.comName"
+        "params.comName",
+        "params.comDeviceId"
       ]
     },
     "plugins": {
