@@ -1,4 +1,7 @@
 # Older changes
+## 9.8.1 (2026-12-29)
+* (@GermanBluefox) Sentry no longer sends a session on every page load of the settings, only errors are reported
+
 ## 9.8.0 (2026-12-19)
 * (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
 * (@GermanBluefox, @Schimi1983) A device that does not answer is shown (@iobroker/modbus issue #45): any answer counts, also an exception, but not a timeout or the exceptions 0x0A/0x0B of a gateway whose device is off. With multiple device IDs every device gets the state `info.devices.<id>.connected`. `info.connection` is `false` only if no device answered in the poll cycle, also for a single device behind a gateway that is off. One warning when a device stops answering, one info when it answers again

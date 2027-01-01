@@ -490,7 +490,7 @@ There are some programs in folder `test` to test the TCP communication:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 9.12.0 (2027-01-01)
 * (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds, without a connection to a device before that. The serial port and the USB device ID can be different on both hosts
 * (@ioBrokerTranslator) Updated translations
 * (@GermanBluefox) Corrected wrong translations of "Close", "Cancel", "Type" and "Description" in the settings
@@ -517,9 +517,6 @@ There are some programs in folder `test` to test the TCP communication:
 * (@Schimi1983) Serial: the polling goes on after a device detection without an answer, and the slave answers requests that arrive in several pieces
 * (@GermanBluefox) Updated `@iobroker/modbus` to 7.16.0
 * (@GermanBluefox) Updated packages
-
-### 9.8.1 (2026-12-29)
-* (@GermanBluefox) Sentry no longer sends a session on every page load of the settings, only errors are reported
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
