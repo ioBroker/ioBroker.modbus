@@ -25,13 +25,13 @@
     "url": "https://github.com/ioBroker/ioBroker.modbus"
   },
   "engines": {
-    "node": ">=22.19.0"
+    "node": ">=22.22.2"
   },
   "optionalDependencies": {
     "serialport": "^13.0.0"
   },
   "dependencies": {
-    "@iobroker/adapter-core": "^3.5.0",
+    "@iobroker/adapter-core": "^4.0.0",
     "@iobroker/modbus": "^7.16.1"
   },
   "devDependencies": {
