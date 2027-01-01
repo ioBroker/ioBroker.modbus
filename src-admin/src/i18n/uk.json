@@ -62,7 +62,7 @@
     "Input/output registers (8-64 bit values)": "Регістри введення/виведення (8-64 бітові значення)",
     "Inputs": "Дискретні входи",
     "Length": "Довжина",
-    "Listen on all IPs": "Прослуховування на всіх IP",
+    "Listen on all IPs": "Прослуховувати всі IP",
     "Load Symbols": "Завантажити символи",
     "Master": "майстер",
     "Max read request length": "Максимальна довжина запиту на читання (float)",
