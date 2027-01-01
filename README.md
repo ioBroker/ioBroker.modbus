@@ -28,7 +28,8 @@ In most cases the adapter is the **master** and asks the device for its values.
 2. Add an instance of the adapter. On the tab "Connection" select the type (e.g. "TCP"), the mode "Master", the
    address and port of the device and the device ID.
 3. Add the registers that you want to read:
-   - "Load from template library" in the register tabs offers ready-made register lists of many devices.
+   - "Load from template library" in the register tabs offers ready-made register lists of many devices
+     (collected in [modbus-templates](https://github.com/ioBroker/modbus-templates)).
      "Detect device" in the library tries to find the right one automatically.
    - Without a template, take the register list (Modbus table) from the manual of the device and enter the
      registers in the tabs "Input registers" or "Holding registers" (or "Coils" / "Discrete inputs" for on/off values).
@@ -177,6 +178,8 @@ Wait time between polling of two different device IDs in milliseconds.
 
 ### Max read request length
 Maximal length of command READ_MULTIPLE_REGISTERS as the number of registers to read.
+The Modbus protocol allows at most 125 registers in one request, and some devices accept fewer. With a higher value the
+device answers with exception 3 (illegal data value). A register with a data type of 2 or 4 registers is never divided.
 
 Some systems require first "write request" to deliver the data on "read request".
 You can force this mode by setting of the "Max read request length" to 1.
@@ -487,6 +490,14 @@ There are some programs in folder `test` to test the TCP communication:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds, without a connection to a device before that. The serial port and the USB device ID can be different on both hosts
+* (@ioBrokerTranslator) Updated translations
+* (@GermanBluefox) Corrected wrong translations of "Close", "Cancel", "Type" and "Description" in the settings
+* (@GermanBluefox) Extended the documentation: limits of "Max read request length" (issue #402) and the source of the template library (issue #308)
+* (@GermanBluefox) Updated packages (`@iobroker/adapter-core` 4.0)
+* (@GermanBluefox) Adapter requires node.js >= 22.22.2 now
+
 ### 9.11.1 (2026-12-30)
 * (@GermanBluefox) Master with "Keep the connection on a timeout": if no device answered, a device that is back is polled again, also if the first device stays silent
 

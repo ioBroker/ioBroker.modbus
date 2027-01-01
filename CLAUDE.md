@@ -46,7 +46,7 @@ which does not exist here anyway (the settings live in `native.params`).
 
 ### Admin UI (src-admin/)
 
-React 18 + Material-UI v6 + Vite application. Uses `@iobroker/adapter-react-v5` for ioBroker admin integration.
+React 19 + Material-UI v9 + Vite application. Uses `@iobroker/gui-components` for ioBroker admin integration.
 
 - `src-admin/src/App.tsx` - Main tabbed interface
 - `src-admin/src/Tabs/` - Configuration tabs: Connection, Settings, DiscreteInputs, Coils, InputRegisters, HoldingRegisters
@@ -68,7 +68,7 @@ Four register types configurable in admin UI, each with address ranges:
 
 ## Key Configuration
 
-- `io-package.json` - Adapter metadata, default native config, dependency requirements (js-controller >=6.0.11, admin >=6.17.14)
+- `io-package.json` - Adapter metadata, default native config, dependency requirements (js-controller >=6.0.11, admin >=7.6.20)
 - `tsconfig.json` - Type checking only (noEmit: true), target ES2022, module Node16, strict
 - `tsconfig.build.json` - Extends tsconfig.json, enables emit to `./build/`
 - `tsconfig.tasks.json` - Type-check/ts-node config for the root `tasks.ts` build script (`npm run check-tasks`)
@@ -76,7 +76,7 @@ Four register types configurable in admin UI, each with address ranges:
 
 ## Requirements
 
-- Node.js >= 20 (CI tests on 20.x, 22.x, 24.x)
+- Node.js >= 22.22.2 (CI tests on 22.x, 24.x, 26.x)
 - `serialport` is an optional dependency (for serial Modbus communication)
 
 ## Validation Checklist
