@@ -150,7 +150,7 @@
     "Serve polled data as TCP slave": "Fornisci i dati interrogati come slave TCP",
     "Additionally serve the polled data as a Modbus TCP slave": "Fornisci i dati interrogati anche come slave Modbus TCP",
     "Proxy bind address": "Indirizzo di binding del proxy",
-    "Proxy port": "Porta del proxy",
+    "Proxy port": "Porta proxy",
     "Ignore requests for other device IDs": "Ignora le richieste per altri ID dispositivo",
     "Requests for device IDs that are not configured here get no answer": "Le richieste per ID dispositivo non configurati qui non ricevono risposta",
     "Per-device timeouts": "Timeout per dispositivo",
