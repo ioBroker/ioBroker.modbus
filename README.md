@@ -120,7 +120,7 @@ For serial connections you can choose how the device is addressed:
 ### Use aliases as address
 Normally, all registers can have address from 0 to 65535. By using of aliases, you can define virtual address fields for every type of registers. Normally:
 - discrete inputs are from 10001 to 20000
-- coils are from 1 to 1000
+- coils are from 1 to 10000
 - input registers are from 30001 to 40000
 - holding registers are from 40001 to 60000
 
@@ -158,11 +158,11 @@ Only for a master. To need fewer requests, registers with small gaps between the
 request, and the addresses in between are read too. Some devices reject such a request ("Illegal data address"),
 because they do not have the registers in the gap: set the gap to `0` then. Default 10.
 
-### Round Real to
-How many digits after comma for float and doubles.
+### Round values to (decimal places)
+How many digits after the decimal point the numeric values keep (after factor and offset are applied).
 
-### Data polling interval
-Cyclic poll interval (Only relevant for master)
+### Poll delay
+Pause between the end of one poll cycle and the start of the next one (only relevant for master)
 
 ### Reconnect delay
 Reconnection interval (Only relevant for master)
@@ -490,6 +490,9 @@ There are some programs in folder `test` to test the TCP communication:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@Apollon77) Revised all texts and the translations
+
 ### 9.12.0 (2027-01-01)
 * (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds, without a connection to a device before that. The serial port and the USB device ID can be different on both hosts
 * (@ioBrokerTranslator) Updated translations
