@@ -223,7 +223,7 @@
     "Mode": "Modo",
     "Bind address": "Endereço de vinculação",
     "UDP (Master)": "UDP (somente master)",
-    "Parity none": "Nenhum",
+    "Parity none": "Nenhuma",
     "Parity even": "Par",
     "Parity mark": "Mark (sempre 1)",
     "Parity odd": "Ímpar",
